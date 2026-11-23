@@ -419,11 +419,12 @@
     <div class="callout-num">
       <span class="big">500%</span>
       <span class="arr">nerf to</span>
-      <span class="new">320%</span>
+      <span class="new">350%</span>
       <span class="lbl">difficulty</span>
     </div>
     <div class="callout-body">
-      <p class="perk-desc">The standard <span class="num">500%</span> setting is simply too steep: by day <span class="num">300+</span> the "stationary" camps become impassable. Lowering the world-scaling cap to <span class="num">320%</span> keeps the mod playable for a genuine long-haul run.</p>
+      <p class="perk-desc">The standard <span class="num">500%</span> setting is simply too steep: by day <span class="num">300+</span> the "stationary" camps become impassable. Lowering the world-scaling cap to <span class="num">350%</span> keeps the mod playable for a genuine long-haul run.</p>
+      <p class="perk-desc"><strong>Separate cap for camps.</strong> Camp defenders never scale beyond <span class="num">300%</span>, even when the rest of the world is already at <span class="num">350%</span>. Hardened has no such setting — the patch adds <span class="num">LocationScalingMax</span> for it. Roaming parties, contracts, events and settlement militia keep the normal world scaling.</p>
       <p class="perk-desc">The world also grows more dangerous a little slower (<span class="num">+1.2%</span> per day instead of <span class="num">+1.3%</span>), and contracts scale up to <span class="num">7.2&times;</span> at most instead of <span class="num">10&times;</span> (the tooltip shows at most "620% more").</p>
       <div class="why">
         <span class="why-label">Why</span>
@@ -431,6 +432,7 @@
       </div>
       <div class="files">
         <div class="file"><span class="file-path">_config.nut</span><span class="file-tag t-overwritten">optional · put in data</span></div>
+        <div class="file"><span class="file-path">mod_hardened/hooks_last/hd_balance_location_scaling.nut</span><span class="file-tag t-overwritten">added</span></div>
       </div>
     </div>
   </div>
