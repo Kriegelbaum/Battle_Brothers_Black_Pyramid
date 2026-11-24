@@ -605,7 +605,7 @@
         <span class="perk-name">Unstoppable</span>
         <span class="perk-source src-rew">Reworked</span>
       </div>
-      <p class="perk-desc">Fixed so the perk's stacks are no longer wasted by <span class="num">crossbow / handgonne reloads</span> or <span class="num">pole-flail wind-ups</span> — they are part of the weapon's attack routine.</p>
+      <p class="perk-desc">Fixed so the perk's stacks are no longer wasted by <span class="num">crossbow / handgonne reloads</span>, <span class="num">Take Aim</span> or <span class="num">pole-flail wind-ups</span> — they are part of the weapon's attack routine.</p>
       <p class="perk-desc">These don't strip a stack either: repositioning (Footwork, Sprint, Rotation, Dynamic Duo shuffle, Line Breaker, Passing Step), freeing yourself or an ally from a net, Indomitable, Adrenaline, Net Pull, and support skills used on allies (Command, Rally the Troops, Cover Ally). Waiting and other non-attack skills still cost a stack.</p>
       <div class="why">
         <span class="why-label">Why</span>
@@ -1021,6 +1021,8 @@
       <li><strong>World-map performance:</strong> location names are only refreshed when they change, and a broken waypoint warns once instead of every frame. <span class="fx-path">world_state.nut</span></li>
       <li><strong>Enemy names on the world map:</strong> mods that add enemy types through Reforged no longer shift Hardened's bandit names. <span class="fx-path">hooks_early/!fix_reforged_addentity_live_id.nut</span></li>
       <li><strong>Dagger Mastery:</strong> a weapon in the offhand (dual-wield mods such as BP Augmenteds) no longer gets free 0-AP attacks. <span class="fx-path">perk_mastery_dagger.nut</span></li>
+      <li><strong>Crossbows &amp; firearms:</strong> equipping one no longer creates a second, unattached copy of Reload and Take Aim. Hardened's guard against it never ran (it checked the wrong place and used an undefined variable) and could not work anyway, since Reforged's crossbow checks the loaded state only after the guard had reset it. Those stray copies were behind the "skill not attached to anything" tooltip errors. <span class="fx-path">weapon.nut</span></li>
+      <li><strong>Ready to go (Steady Brace):</strong> at the start of battle it reloads only weapons that hold shots (crossbows, firearms) — a bow in hand no longer loses an arrow every fight. <span class="fx-path">perk_rf_steady_brace.nut</span></li>
       <li><strong>Update check:</strong> Hardened no longer reports a new version through MSU on game load. <span class="fx-path">scripts/!mods_preload/main_hardened.nut</span></li>
     </ul>
   </div>
