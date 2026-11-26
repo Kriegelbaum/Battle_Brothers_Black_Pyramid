@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Warhorse RF — изменения 0.1.3–0.3.7</title>
+<title>Warhorse RF — изменения 0.1.3–0.4.2</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -145,12 +145,12 @@
 <div class="header">
   <div class="header-ornament">Black Pyramid&nbsp;·&nbsp;Reforged</div>
   <h1>Warhorse RF</h1>
-  <p class="subtitle">Боевые кони: список изменений, версии 0.1.3 – 0.4.1</p>
+  <p class="subtitle">Боевые кони: список изменений, версии 0.1.3 – 0.4.2</p>
   <div class="header-line"><span><a href="https://www.nexusmods.com/battlebrothers/mods/507" target="_blank">Оригинальный мод</a>&nbsp;·&nbsp;автор: krigun</span></div>
 </div>
 
 <div class="legend">
-  <p>С версии 0.4.0 конь стал проще: у коней нет перков, ветка Riding даёт посадку, защиту, стрельбу с коня и «Таран», а сбить всадника можно оружием — совня, алебарда и пика опаснее всего. В поле всадник быстрее пешего, но не больше 6 клеток за ход.</p>
+  <p>С версии 0.4.0 конь стал проще: у коней нет перков, ветка Riding даёт посадку, защиту, стрельбу с коня и «Таран», а сбить всадника можно оружием — совня, алебарда и пика опаснее всего. В поле всадник быстрее пешего: первые 3 клетки за ход стоят как пешком, дальше конь разгоняется («Разгон»), и каждая клетка на 1 ОД дешевле.</p>
   <p>Конь — выбор отыгрыша бойца, а не дармовой бонус. Кони различаются здоровьем, защитой, ударом и бронёй, как боевые псы. Верхом всадник быстрее пешего на любой местности, но удар чаще достаётся ему (<b>75%</b>), а не коню. Сбить с коня может совня, алебарда или крюк, щит в седле бесполезен, лучник стреляет хуже. Причин спешиться хватает.</p>
   <p>Все изменения — ниже.</p>
 </div>
@@ -159,6 +159,60 @@
   <div class="key"><span class="key-dot kd-rew"></span>Переделано</div>
   <div class="key"><span class="key-dot kd-sys"></span>Новое</div>
   <div class="key"><span class="key-dot kd-ref"></span>Исправлено</div>
+</div>
+
+<!-- ═════════════ 0.4.2 ═════════════ -->
+<div class="section">
+  <div class="section-title">0.4.2 — «Разгон» вместо предела в 6 клеток</div>
+  <div class="perk-card">
+    <div class="perk-icon-col"><div class="perk-icon">♘</div></div>
+    <div class="perk-body">
+      <div class="perk-top"><span class="perk-name">Ход верхом: «Разгон»</span><span class="perk-source src-rew">Переделано</span><span class="ver">0.4.2</span></div>
+      <div class="bs">
+        <div class="was"><span class="tag">Было</span>Каждая клетка на <span class="num">1</span> ОД дешевле пешей (не меньше 1), не больше <span class="num">6</span> клеток за ход. Подсветка показывала больше клеток, чем конь мог проехать на самом деле.</div>
+        <div class="now"><span class="tag">Стало</span>Предела клеток больше нет. Первые <span class="num">3</span> клетки за ход стоят как пешком — по ценам самого бойца, поэтому его Pathfinder и правки Reforged / Hardened работают в седле, а подсветка показывает ровно пешую дальность. Дальше конь разгоняется — <b>«Разгон»</b>: каждая следующая клетка на <span class="num">1</span> ОД дешевле (не меньше 1). Дешёвая цена включается сразу, поэтому тот же ход заканчивается дешевле, а подсветка растёт. «Разгон» виден как эффект со своей иконкой (и над головой всадника) и строкой в журнале боя, действует до конца хода. Описано в перке Riding.</div>
+      </div>
+      <table>
+        <tr><th>Клеток за ход, 9 ОД</th><th class="c">Пешком</th><th class="c">Верхом</th><th class="c">Пешком, Pathfinder</th><th class="c">Верхом, Pathfinder</th></tr>
+        <tr><td>Дорога, поле</td><td class="c">4</td><td class="c hi">6</td><td class="c">4</td><td class="c hi">6</td></tr>
+        <tr><td>Лес, неровная земля, снег</td><td class="c">3</td><td class="c">3</td><td class="c">4</td><td class="c hi">6</td></tr>
+        <tr><td>Болотная вода</td><td class="c">2</td><td class="c">2</td><td class="c">3</td><td class="c">3</td></tr>
+      </table>
+      <p class="perk-desc">Ванильные пешие цены; если моды их меняют, берутся цены самого бойца. По полю при 8 ОД — 5 клеток, при 10 — 7, при 12 — 9.</p>
+      <div class="why"><span class="why-label">Зачем</span><p>Конь быстрее пешего, но не в разы, и силён в поле, а не в чаще. Подсветка никогда не обещает больше, чем конь проедет.</p></div>
+    </div>
+  </div>
+  <div class="perk-card">
+    <div class="perk-icon-col"><div class="perk-icon">♘</div></div>
+    <div class="perk-body">
+      <div class="perk-top"><span class="perk-name">Усталость в седле</span><span class="perk-source src-rew">Переделано</span><span class="ver">0.4.2</span></div>
+      <div class="bs">
+        <div class="was"><span class="tag">Было</span>Вдвое меньше пешей.</div>
+        <div class="now"><span class="tag">Стало</span>Пешая усталость самого бойца минус <span class="num">1</span> за клетку (не меньше 1), с его Pathfinder. Усталость самого коня тоже считается по пешей таблице бойца.</div>
+      </div>
+      <div class="why"><span class="why-label">Зачем</span><p>Всё в седле считается от самого бойца.</p></div>
+    </div>
+  </div>
+  <div class="perk-card">
+    <div class="perk-icon-col"><div class="perk-icon">♘</div></div>
+    <div class="perk-body">
+      <div class="perk-top"><span class="perk-name">Разгон «Тарана»</span><span class="perk-source src-rew">Переделано</span><span class="ver">0.4.2</span></div>
+      <div class="bs">
+        <div class="was"><span class="tag">Было</span>Разгон по прямой от 2 клеток до остатка 6 клеток хода верхом.</div>
+        <div class="now"><span class="tag">Стало</span>Разгон по прямой от <span class="num">2</span> до <span class="num">4</span> клеток. Клетки разгона идут в счёт «Разгона». Вражеская конница — с той же дальностью.</div>
+      </div>
+    </div>
+  </div>
+  <div class="perk-card">
+    <div class="perk-icon-col"><div class="perk-icon">♘</div></div>
+    <div class="perk-body">
+      <div class="perk-top"><span class="perk-name">Нет лишнего коня после повторной посадки</span><span class="perk-source src-ref">Исправлено</span><span class="ver">0.4.2</span></div>
+      <div class="bs">
+        <div class="was"><span class="tag">Было</span>Если всадник в бою спешивался и снова садился на того же коня, после боя в добыче оказывалась вторая копия коня.</div>
+        <div class="now"><span class="tag">Стало</span>Когда всадник садится на коня с поля, запись коня в журнале боя закрывается, и его старый предмет в добычу не попадает.</div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ═════════════ 0.4.1 ═════════════ -->
@@ -304,7 +358,7 @@
       <div class="perk-top"><span class="perk-name">Deadly Charge → Charge</span><span class="perk-source src-rew">Переделано</span><span class="ver">0.4.0</span></div>
       <div class="bs">
         <div class="was"><span class="tag">Было</span>«Таран» был у каждого всадника: только с двуручным оружием, <span class="num">2–3</span> клетки, бонус урона за разгон; Deadly Charge добавлял <span class="num">+10%</span> урона, <span class="num">50%</span> оглушения, проверку морали соседей и <span class="num">+10</span> инициативы.</div>
-        <div class="now"><span class="tag">Стало</span>Навык «Таран» даёт только перк <b>Charge</b> (бывший Deadly Charge), <span class="num">6</span> ОД. Удар — оружием из правой руки, любым оружием ближнего боя, без бонусного урона. Оглушение <span class="num">40%</span> (иммунных — нет). Усталость: удар оружия плюс усталость за каждую клетку разгона. Разгон по прямой от <span class="num">2</span> клеток до остатка хода верхом за этот ход. При попадании враги рядом со всадником проверяют мораль. Раз за ход, не под зоной контроля врага. Отталкивание цели — по оружию и весу брони (0.4.1). Charge есть у всех конных врагов.</div>
+        <div class="now"><span class="tag">Стало</span>Навык «Таран» даёт только перк <b>Charge</b> (бывший Deadly Charge), <span class="num">6</span> ОД. Удар — оружием из правой руки, любым оружием ближнего боя, без бонусного урона. Оглушение <span class="num">40%</span> (иммунных — нет). Усталость: удар оружия плюс усталость за каждую клетку разгона. Разгон по прямой от <span class="num">2</span> клеток до остатка хода верхом за этот ход (с 0.4.2 — от 2 до 4 клеток). При попадании враги рядом со всадником проверяют мораль. Раз за ход, не под зоной контроля врага. Отталкивание цели — по оружию и весу брони (0.4.1). Charge есть у всех конных врагов.</div>
       </div>
       
     </div>
@@ -315,7 +369,7 @@
       <div class="perk-top"><span class="perk-name">Передвижение верхом</span><span class="perk-source src-rew">Переделано</span><span class="ver">0.4.0</span></div>
       <div class="bs">
         <div class="was"><span class="tag">Было</span>Своя таблица коня: дорога и поле <span class="num">1</span> ОД, лес <span class="num">4</span>, болото <span class="num">5</span> — на 1 ОД хуже пешего; Pathfinder коня улучшал её. Сколько клеток за ход — без предела.</div>
-        <div class="now"><span class="tag">Стало</span>Та же местность, что пешком, на <span class="num">1</span> ОД дешевле, но не меньше 1: дорога и поле <span class="num">1</span>, лес и неровная земля <span class="num">2</span>, камни, болото и мелководье <span class="num">3</span>. Считается от пешей стоимости бойца — его Pathfinder работает в седле. Не больше <span class="num">6</span> клеток верхом за ход, вместе с разгоном «Тарана». Усталость — вдвое меньше пешей.</div>
+        <div class="now"><span class="tag">Стало</span>Та же местность, что пешком, на <span class="num">1</span> ОД дешевле, но не меньше 1: дорога и поле <span class="num">1</span>, лес и неровная земля <span class="num">2</span>, камни, болото и мелководье <span class="num">3</span>. Считается от пешей стоимости бойца — его Pathfinder работает в седле. Не больше <span class="num">6</span> клеток верхом за ход, вместе с разгоном «Тарана». Усталость — вдвое меньше пешей. <i>С 0.4.2 заменено «Разгоном», см. выше.</i></div>
       </div>
       
     </div>
@@ -463,7 +517,7 @@
         <tr><td>Мелководье</td><td class="c">12</td><td class="c hi">6</td></tr>
         <tr><td>Болото</td><td class="c">14</td><td class="c hi">7</td></tr>
       </table>
-      <p class="perk-desc">Числа даны для ванильной пешей таблицы; если другие моды её меняют, всадник платит половину своей пешей стоимости.</p>
+      <p class="perk-desc">Числа даны для ванильной пешей таблицы; если другие моды её меняют, всадник платит половину своей пешей стоимости. <i>С 0.4.2 — пешая минус 1, см. выше.</i></p>
       <div class="why"><span class="why-label">Зачем</span><p>Всадника несёт конь — он должен уставать на ходу меньше, а не как пеший в тяжёлом доспехе.</p></div>
     </div>
   </div>
@@ -540,7 +594,7 @@
 
 <div class="footer">
   Все числа вынесены в настройки мода и легко подстраиваются.
-  <span class="sig">Warhorse RF · 0.4.1</span>
+  <span class="sig">Warhorse RF · 0.4.2</span>
 </div>
 
 </div>

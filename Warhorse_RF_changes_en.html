@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Warhorse RF — changes 0.1.3–0.3.7</title>
+<title>Warhorse RF — changes 0.1.3–0.4.2</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -145,12 +145,12 @@
 <div class="header">
   <div class="header-ornament">Black Pyramid&nbsp;·&nbsp;Reforged</div>
   <h1>Warhorse RF</h1>
-  <p class="subtitle">Warhorses: changelog, versions 0.1.3 – 0.4.1</p>
+  <p class="subtitle">Warhorses: changelog, versions 0.1.3 – 0.4.2</p>
   <div class="header-line"><span><a href="https://www.nexusmods.com/battlebrothers/mods/507" target="_blank">Original mod</a>&nbsp;·&nbsp;mod author: krigun</span></div>
 </div>
 
 <div class="legend">
-  <p>Since 0.4.0 horses are simpler: they have no perks, the Riding tree gives mounting, defense, horseback archery and Charge, and a rider is thrown off by the weapon that hits him — billhooks, halberds and pikes most of all. In the field a rider is faster than a man on foot, but rides at most 6 tiles a turn.</p>
+  <p>Since 0.4.0 horses are simpler: they have no perks, the Riding tree gives mounting, defense, horseback archery and Charge, and a rider is thrown off by the weapon that hits him — billhooks, halberds and pikes most of all. In the field a rider is faster than a man on foot: the first 3 tiles of a turn cost as walking, then the horse picks up speed (Gallop) and every tile is 1 AP cheaper.</p>
   <p>A horse is a roleplay choice for a fighter, not a free bonus. Horses differ in hitpoints, defense, attack and armor, like war dogs. A rider is faster than a man on foot on any terrain, but hits land on him more often (<b>75%</b>) than on the horse. A billhook, a halberd or a hook can throw him off, a shield is useless in the saddle, an archer shoots worse. There are reasons enough to dismount.</p>
   <p>All changes are listed below.</p>
 </div>
@@ -159,6 +159,60 @@
   <div class="key"><span class="key-dot kd-rew"></span>Reworked</div>
   <div class="key"><span class="key-dot kd-sys"></span>New</div>
   <div class="key"><span class="key-dot kd-ref"></span>Fixed</div>
+</div>
+
+<!-- ═════════════ 0.4.2 ═════════════ -->
+<div class="section">
+  <div class="section-title">0.4.2 — Gallop instead of the 6-tile limit</div>
+  <div class="perk-card">
+    <div class="perk-icon-col"><div class="perk-icon">♘</div></div>
+    <div class="perk-body">
+      <div class="perk-top"><span class="perk-name">Moving on horseback: Gallop</span><span class="perk-source src-rew">Reworked</span><span class="ver">0.4.2</span></div>
+      <div class="bs">
+        <div class="was"><span class="tag">Was</span>Each tile cost <span class="num">1</span> AP less than on foot (at least 1), at most <span class="num">6</span> tiles a turn. The movement preview showed more tiles than the horse could actually ride.</div>
+        <div class="now"><span class="tag">Now</span>No tile limit. The first <span class="num">3</span> tiles of a turn cost the AP of walking — counted from the rider's own costs, so his Pathfinder and the Reforged / Hardened changes work in the saddle, and the preview shows exactly the foot reach. After them the horse picks up speed — <b>Gallop</b>: every next tile costs <span class="num">1</span> AP less (at least 1). The cheaper cost starts at once, so the same move already ends cheaper and the preview grows. Gallop shows as a status with its own icon (over the rider's head too) and a line in the combat log; it lasts until the end of the turn. Explained in the Riding description.</div>
+      </div>
+      <table>
+        <tr><th>Tiles per turn, 9 AP</th><th class="c">On foot</th><th class="c">Mounted</th><th class="c">On foot, Pathfinder</th><th class="c">Mounted, Pathfinder</th></tr>
+        <tr><td>Road, open field</td><td class="c">4</td><td class="c hi">6</td><td class="c">4</td><td class="c hi">6</td></tr>
+        <tr><td>Forest, rough ground, snow</td><td class="c">3</td><td class="c">3</td><td class="c">4</td><td class="c hi">6</td></tr>
+        <tr><td>Swamp water</td><td class="c">2</td><td class="c">2</td><td class="c">3</td><td class="c">3</td></tr>
+      </table>
+      <p class="perk-desc">Vanilla on-foot costs; with mods that change them, the rider's own costs are used. On open ground with 8 AP: 5 tiles, 10 AP: 7, 12 AP: 9.</p>
+      <div class="why"><span class="why-label">Why</span><p>A horse is faster than a man on foot, but not many times faster, and strong on open ground rather than in a thicket. The preview never promises more than the horse can ride.</p></div>
+    </div>
+  </div>
+  <div class="perk-card">
+    <div class="perk-icon-col"><div class="perk-icon">♘</div></div>
+    <div class="perk-body">
+      <div class="perk-top"><span class="perk-name">Fatigue in the saddle</span><span class="perk-source src-rew">Reworked</span><span class="ver">0.4.2</span></div>
+      <div class="bs">
+        <div class="was"><span class="tag">Was</span>Half the Fatigue of walking.</div>
+        <div class="now"><span class="tag">Now</span>The rider's own Fatigue of walking minus <span class="num">1</span> per tile (at least 1), his Pathfinder included. The horse's own fatigue also follows the rider's walking costs.</div>
+      </div>
+      <div class="why"><span class="why-label">Why</span><p>Everything in the saddle is counted from the rider himself.</p></div>
+    </div>
+  </div>
+  <div class="perk-card">
+    <div class="perk-icon-col"><div class="perk-icon">♘</div></div>
+    <div class="perk-body">
+      <div class="perk-top"><span class="perk-name">Charge run-up</span><span class="perk-source src-rew">Reworked</span><span class="ver">0.4.2</span></div>
+      <div class="bs">
+        <div class="was"><span class="tag">Was</span>A straight run-up from 2 tiles to what was left of the turn's 6 tiles on horseback.</div>
+        <div class="now"><span class="tag">Now</span>A straight run-up from <span class="num">2</span> to <span class="num">4</span> tiles. The run-up tiles count towards the Gallop. Enemy cavalry uses the same range.</div>
+      </div>
+    </div>
+  </div>
+  <div class="perk-card">
+    <div class="perk-icon-col"><div class="perk-icon">♘</div></div>
+    <div class="perk-body">
+      <div class="perk-top"><span class="perk-name">No extra horse after remounting</span><span class="perk-source src-ref">Fixed</span><span class="ver">0.4.2</span></div>
+      <div class="bs">
+        <div class="was"><span class="tag">Was</span>A rider who dismounted and got back on the same horse during a battle found a second copy of the horse in the loot.</div>
+        <div class="now"><span class="tag">Now</span>When a rider mounts a horse from the field, its battle log entry is closed and its old item never gets into the loot.</div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ═════════════ 0.4.1 ═════════════ -->
@@ -304,7 +358,7 @@
       <div class="perk-top"><span class="perk-name">Deadly Charge → Charge</span><span class="perk-source src-rew">Reworked</span><span class="ver">0.4.0</span></div>
       <div class="bs">
         <div class="was"><span class="tag">Before</span>Every rider had Charge: two-handed weapons only, <span class="num">2–3</span> tiles, a damage bonus for the run-up; Deadly Charge added <span class="num">+10%</span> damage, a <span class="num">50%</span> stun, a morale check on neighbours and <span class="num">+10</span> Initiative.</div>
-        <div class="now"><span class="tag">Now</span>Only the <b>Charge</b> perk (former Deadly Charge) gives the Charge skill, <span class="num">6</span> AP. The strike is made with the weapon in the main hand, any melee weapon, with no extra damage. <span class="num">40%</span> stun (not those immune). Fatigue: the weapon's attack plus the Fatigue of riding each tile of the run-up. A straight run-up from <span class="num">2</span> tiles to what is left of the turn on horseback. On a hit, enemies next to the rider check morale. Once per turn, not while engaged. Push-back is set by the weapon and armor weight (0.4.1). All mounted enemies have Charge.</div>
+        <div class="now"><span class="tag">Now</span>Only the <b>Charge</b> perk (former Deadly Charge) gives the Charge skill, <span class="num">6</span> AP. The strike is made with the weapon in the main hand, any melee weapon, with no extra damage. <span class="num">40%</span> stun (not those immune). Fatigue: the weapon's attack plus the Fatigue of riding each tile of the run-up. A straight run-up from <span class="num">2</span> tiles to what is left of the turn on horseback (since 0.4.2: 2 to 4 tiles). On a hit, enemies next to the rider check morale. Once per turn, not while engaged. Push-back is set by the weapon and armor weight (0.4.1). All mounted enemies have Charge.</div>
       </div>
       
     </div>
@@ -315,7 +369,7 @@
       <div class="perk-top"><span class="perk-name">Moving on horseback</span><span class="perk-source src-rew">Reworked</span><span class="ver">0.4.0</span></div>
       <div class="bs">
         <div class="was"><span class="tag">Before</span>A horse table of its own: road and field <span class="num">1</span> AP, forest <span class="num">4</span>, swamp <span class="num">5</span> — 1 AP worse than on foot; a horse with Pathfinder did better. No limit to tiles per turn.</div>
-        <div class="now"><span class="tag">Now</span>The same terrain as on foot, <span class="num">1</span> AP cheaper but at least 1: road and field <span class="num">1</span>, forest and rough ground <span class="num">2</span>, rocks, swamp and shallow water <span class="num">3</span>. It is worked out from the character's own cost on foot, so his Pathfinder works in the saddle. At most <span class="num">6</span> tiles on horseback per turn, the Charge run-up included. Fatigue is half that on foot.</div>
+        <div class="now"><span class="tag">Now</span>The same terrain as on foot, <span class="num">1</span> AP cheaper but at least 1: road and field <span class="num">1</span>, forest and rough ground <span class="num">2</span>, rocks, swamp and shallow water <span class="num">3</span>. It is worked out from the character's own cost on foot, so his Pathfinder works in the saddle. At most <span class="num">6</span> tiles on horseback per turn, the Charge run-up included. Fatigue is half that on foot. <i>Since 0.4.2 replaced by Gallop, see above.</i></div>
       </div>
       
     </div>
@@ -447,7 +501,7 @@
         <tr><td>Shallow water</td><td class="c">12</td><td class="c hi">6</td></tr>
         <tr><td>Swamp</td><td class="c">14</td><td class="c hi">7</td></tr>
       </table>
-      <p class="perk-desc">Numbers are for the vanilla on-foot table; with mods that change it, the rider pays half of whatever his on-foot cost is.</p>
+      <p class="perk-desc">Numbers are for the vanilla on-foot table; with mods that change it, the rider pays half of whatever his on-foot cost is. <i>Since 0.4.2: the walking cost minus 1, see above.</i></p>
       <div class="why"><span class="why-label">Why</span><p>The horse carries the rider — he should tire less on the move, not as much as a man walking in heavy armor.</p></div>
     </div>
   </div>
@@ -516,7 +570,7 @@
 
 <div class="footer">
   All numbers live in the mod settings and are easy to tune.
-  <span class="sig">Warhorse RF · 0.4.1</span>
+  <span class="sig">Warhorse RF · 0.4.2</span>
 </div>
 
 </div>
