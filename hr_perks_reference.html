@@ -275,7 +275,7 @@
 <div class="page">
 
 <div class="header">
-  <div class="header-ornament">Black Pyramid Augmenteds v. 1.6.10</div>
+  <div class="header-ornament">Black Pyramid Augmenteds v. 1.6.14</div>
   <h1>Perk Reference</h1>
   <p class="subtitle">All new perks</p>
   <div class="header-line">
@@ -557,21 +557,20 @@
           <span class="perk-name">Body Fortress</span>
           <span class="perk-source src-aug">Heavy Armor</span>
         </div>
-        <p class="perk-desc">Blows that pierce armor are weakened by the mass of your body. The healthier the fighter, the less damage he takes.</p>
-        <p class="perk-desc" style="margin-top:6px">Reduces HP damage that bleeds past your body armor by <span class="perk-number">0.14%</span> per point of current Hitpoints, up to a <span class="perk-number">20%</span> cap (reached at 143 HP).</p>
+        <p class="perk-desc">Blows are weakened by the mass of your body. The healthier the fighter, the less damage he takes.</p>
+        <p class="perk-desc" style="margin-top:6px">Reduces all Hitpoint damage taken, including damage that ignores armor, by <span class="perk-number">0.28%</span> per point of current Hitpoints, up to a <span class="perk-number">28%</span> cap (reached at 100 HP).</p>
         <p class="perk-desc" style="margin-top:6px">Scales off <span class="perk-number">current</span> HP, not max — a wounded tank loses absorption as he bleeds.</p>
         <table style="width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 10px;color:#4a3e2a">
           <tr style="border-bottom:0.5px solid #c9b384">
             <th style="text-align:left;padding:3px 8px 3px 0;font-family:'Cinzel',serif;font-weight:600;font-size:11px;color:#7a6a50">Current HP</th>
             <th style="text-align:left;padding:3px 0;font-family:'Cinzel',serif;font-weight:600;font-size:11px;color:#7a6a50">Damage absorbed</th>
           </tr>
-          <tr><td style="padding:3px 8px 3px 0">40 HP (wounded)</td><td style="padding:3px 0">+6%</td></tr>
-          <tr><td style="padding:3px 8px 3px 0">70 HP (baseline)</td><td style="padding:3px 0">+10%</td></tr>
-          <tr><td style="padding:3px 8px 3px 0">100 HP</td><td style="padding:3px 0">+14%</td></tr>
-          <tr><td style="padding:3px 8px 3px 0">120 HP</td><td style="padding:3px 0">+17%</td></tr>
-          <tr><td style="padding:3px 8px 3px 0">140 HP (heavy frame)</td><td style="padding:3px 0"><b style="color:var(--rust)">+20% (cap)</b></td></tr>
+          <tr><td style="padding:3px 8px 3px 0">25 HP (badly wounded)</td><td style="padding:3px 0">+7%</td></tr>
+          <tr><td style="padding:3px 8px 3px 0">50 HP</td><td style="padding:3px 0">+14%</td></tr>
+          <tr><td style="padding:3px 8px 3px 0">75 HP</td><td style="padding:3px 0">+21%</td></tr>
+          <tr><td style="padding:3px 8px 3px 0">100 HP and more</td><td style="padding:3px 0"><b style="color:var(--rust)">+28% (cap)</b></td></tr>
         </table>
-        <p class="perk-desc" style="margin-top:6px">Stacks multiplicatively with other damage reductions.</p>
+        <p class="perk-desc" style="margin-top:6px">Adds up with every other damage reduction of this character (Nimble, Indomitable and the like; against attacks that ignore armor also Poise and Man of Steel) instead of multiplying with them. All together they reduce Hitpoint damage by at most <span class="perk-number">85%</span>. An ally's Warden protection is applied first, on top of that.</p>
         <p class="perk-desc" style="margin-top:6px;font-style:italic">Hard-locked — cannot be picked unless <span class="perk-number">Brawny</span> is already owned. Sits at tier 7 of the vanilla Heavy Armor perk group.</p>
         <div class="carriers-label">Carried by</div>
         <div class="carriers">
@@ -678,15 +677,13 @@
           <span class="perk-source src-aug">Martial Arts Master</span>
         </div>
         <p class="perk-desc">&ldquo;My flesh is a temple, and my fists are its pillars.&rdquo;</p>
-        <p class="perk-desc" style="margin-top:6px">Years spent copying dusty manuscripts have hardened your knuckles, and endless hours of silent meditation have taught you to channel the strength of the spirit down into your fingertips. Why should a monk wield steel that rusts, or wood that rots? You have come to understand that the human body is the only weapon a man truly needs — a perfect instrument, given from above.</p>
-        <p class="perk-desc" style="margin-top:6px">Now, when you set the full weight of your vows behind a punch into the jaw of some swaggering sellsword, or drive a fist into the ribs of an orc brute, the sound that follows is sweeter to your ears than any chapel bell.</p>
+        <p class="perk-desc" style="margin-top:6px">Years over manuscripts hardened your knuckles, years of silent prayer taught you to put the spirit into a punch. Why carry steel that rusts, when the body is the only weapon a man needs?</p>
         <p class="perk-desc" style="margin-top:6px">While in the Monk Stance — body armor of <span class="perk-number">20</span> or less, helmet of <span class="perk-number">30</span> or less, and <span class="perk-number">both hands empty</span>:<br>
-        &nbsp;— Gain <span class="perk-number">7%</span> of remaining Stamina as Melee Defense. As you tire through the fight, your defense fades with it.<br>
-        &nbsp;— Gain <span class="perk-number">6%</span> of current Initiative as Ranged Defense.<br>
-        &nbsp;— Every basic unarmed attack has a <span class="perk-number">45%</span> chance to follow up with another unarmed strike (<span class="perk-number">70%</span> with Energy of Qi). The follow-up costs Fatigue (no AP) and has a <span class="perk-number">−5%</span> hit chance penalty. Each follow-up has a <span class="perk-number">15%</span> chance to leave the target dazed.<br>
-        &nbsp;— Reach is locked to <span class="perk-number">1</span> baseline in this stance (ignoring Tiny −1 / Huge +1 and all other modifiers). Every landed unarmed strike adds <span class="perk-number">+1 Reach</span> on top of that baseline, stacking up to <span class="perk-number">+5</span> (max effective Reach 6). A missed punch wipes the bonus to zero; stacks survive enemy turns and reset at the start of your own next turn.<br>
+        &nbsp;— Gain <span class="perk-number">9%</span> of remaining Stamina as Melee Defense (fades as you tire) and <span class="perk-number">6%</span> of current Initiative as Ranged Defense.<br>
+        &nbsp;— Every basic unarmed attack (fists, not the kick) has a <span class="perk-number">55%</span> chance to follow up with another unarmed strike (<span class="perk-number">80%</span> with Energy of Qi). The follow-up costs Fatigue (no AP) and has a <span class="perk-number">−5%</span> hit chance penalty. Each follow-up has a <span class="perk-number">15%</span> chance to leave the target dazed.<br>
+        &nbsp;— Reach is locked to <span class="perk-number">1</span> in this stance (Tiny / Huge and all other modifiers ignored). Every landed punch adds <span class="perk-number">+1 Reach</span>, up to <span class="perk-number">+5</span> (max Reach 6). The bonus carries over between turns and resets only on a missed punch, when you use Recover, or at the end of combat.<br>
         &nbsp;— Grants the active skill <span class="perk-number">Monk's Kick</span> (see below).<br><br>
-        Additionally, you suffer no <span class="perk-number">Naked penalty</span> when fighting unarmored — for a trained monk, bare flesh is a discipline.</p>
+        Additionally, you suffer no <span class="perk-number">Naked penalty</span> when fighting unarmored.</p>
         <div class="carriers-label">Carried by</div>
         <div class="carriers">
           <div class="carrier c-player"><div class="c-dot cd-player"></div>Monk (75%)</div>
@@ -714,6 +711,7 @@
         </div>
         <p class="perk-desc">A swift kick driven by the monk's spirit rather than his muscles. The weaker the foe's will, the harder it lands and the farther he is thrown back.</p>
         <p class="perk-desc" style="margin-top:6px"><span class="perk-number">5 AP</span> / <span class="perk-number">25 Fatigue</span>, range 1, a normal melee hit roll. Only in the Monk Stance (hidden otherwise).</p>
+        <p class="perk-desc" style="margin-top:6px">Always strikes with <span class="perk-number">Reach 4</span>, whatever the monk's current Reach is. A single blow: it never triggers an unarmed follow-up and does not add or remove the Reach bonus from punches.</p>
         <p class="perk-desc" style="margin-top:6px">Damage: a random <span class="perk-number">55–75%</span> of the <span class="perk-number">Resolve difference</span> (your current Resolve minus the target's; nothing if his is equal or higher). Without Energy of Qi it is a normal blow — into the armor first; <span class="perk-number">with Energy of Qi</span> it goes straight into Hitpoints, past the armor.</p>
         <p class="perk-desc" style="margin-top:6px">Knock back on hit, by the target's body armor and shield:<br>&nbsp;— body armor over <span class="perk-number">300</span> or a shield weighing <span class="perk-number">16+</span> — not moved;<br>&nbsp;— any other shield — <span class="perk-number">1 tile</span>;<br>&nbsp;— body armor up to <span class="perk-number">130</span> — <span class="perk-number">2 tiles</span> (1 if there is no room);<br>&nbsp;— body armor 131–300, no shield — <span class="perk-number">1 tile</span>.<br>Targets immune to knock back or grab (big beasts, Anchor…) and rooted targets are never moved.</p>
         <div class="carriers-label">Used by</div>
@@ -731,8 +729,8 @@
           <span class="perk-name">Ghost Step</span>
           <span class="perk-source src-aug">Martial Arts Master</span>
         </div>
-        <p class="perk-desc">&ldquo;The world is illusion. Battle is but a dance of shadows.&rdquo; So your old master was fond of saying — before the day he vanished forever from his locked cell.</p>
-        <p class="perk-desc" style="margin-top:6px">Having mastered the ghost step, you move across the battlefield like smoke rising from a funeral pyre. Enemies swing in fury, and their blades cut only empty air. Where a heavy knight founders in the mud and chokes inside his own helmet, you draw a single breath, take a single step — and find yourself standing at his back, with not a drop of effort wasted.</p>
+        <p class="perk-desc">&ldquo;The world is illusion. Battle is but a dance of shadows.&rdquo;</p>
+        <p class="perk-desc" style="margin-top:6px">You move like smoke from a funeral pyre: blades cut empty air, and where a knight founders in the mud, you take a single step and stand at his back.</p>
         <p class="perk-desc" style="margin-top:6px">While in the Monk Stance:<br>
         &nbsp;— <span class="perk-number">Rotation</span> and <span class="perk-number">Footwork</span> cost <span class="perk-number">0 Fatigue</span> and <span class="perk-number">2 AP</span>.<br>
         &nbsp;— Gain <span class="perk-number">5%</span> of current Initiative as both Melee Defense and Ranged Defense.</p>
@@ -740,6 +738,7 @@
         <div class="carriers-label">Carried by</div>
         <div class="carriers">
           <div class="carrier c-player"><div class="c-dot cd-player"></div>Same player backgrounds as Monastery Training</div>
+          <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hollow Pilgrim</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hand of Mercy</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hollow Penitent</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Dark Acolyte</div>
@@ -756,10 +755,9 @@
           <span class="perk-source src-aug">Martial Arts Master</span>
         </div>
         <p class="perk-desc">&ldquo;Firmness of spirit is the better shield.&rdquo;</p>
-        <p class="perk-desc" style="margin-top:6px">Your body is only the temporary vessel of your soul — but this vessel proves surprisingly hard to break, thanks to a lifelong habit of suffering. Decades of fasting and harsh penance were not for nothing. After the half-blind old abbot had you flogged for years for the smallest stumble in the psalms, an enemy dagger feels no worse than a friendly pat on the shoulder. You have learned to part your mind from the suffering flesh. When the blade cuts your skin, you merely remember the cold winters of an unheated monastery and understand: it has been worse.</p>
-        <p class="perk-desc" style="margin-top:6px">The world around is vanity, the cries of the dying, the stench of unwashed bodies. But within you — only the silence of an abandoned cell, and the echo of the morning prayer. While your comrades panic at the sight of a bloodied field, you only sigh meekly, remembering that all things in this world pass away.</p>
-        <p class="perk-desc" style="margin-top:6px">Neither the dreadful shrieks of the undead, nor the ghosts that haunt old graveyards, nor the bellowing of orcs — nothing can stir the calm within you. You watch an axe hurled at your head with the same quiet indifference you once gave a buzzing fly during an all-night vigil.</p>
-        <p class="perk-desc" style="margin-top:6px">While in the Monk Stance, incoming <span class="perk-number">HP damage</span> is reduced by <span class="perk-number">0.4%</span> for every point of current Resolve, up to a <span class="perk-number">60%</span> cap (reached at 150 Resolve). Armor damage is <em>not</em> reduced — the monk's protection is the spirit, not the cloth.</p>
+        <p class="perk-desc" style="margin-top:6px">Years of fasting and the old abbot's rod taught you to part the mind from the flesh. When a blade cuts you, you remember the winters of an unheated cell: it has been worse.</p>
+        <p class="perk-desc" style="margin-top:6px">While in the Monk Stance, incoming <span class="perk-number">HP damage</span> is reduced by <span class="perk-number">0.55%</span> for every point of current Resolve, up to an <span class="perk-number">80%</span> cap (reached at 146 Resolve). Armor damage is <em>not</em> reduced.</p>
+        <p class="perk-desc" style="margin-top:6px">Adds up with your other damage reductions (Nimble, Indomitable and the like; against armor-ignoring attacks also Poise and Man of Steel) instead of multiplying with them, to at most <span class="perk-number">85%</span> together. An ally's Warden protection is applied first.</p>
         <p class="perk-desc" style="margin-top:6px"><em>Requires Monastery Training.</em></p>
         <table style="width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 10px;color:#4a3e2a">
           <tr style="border-bottom:0.5px solid #c9b384">
@@ -767,16 +765,17 @@
             <th style="text-align:left;padding:3px 8px;font-family:'Cinzel',serif;font-weight:600;font-size:11px;color:#7a6a50">Damage reduction</th>
             <th style="text-align:left;padding:3px 0;font-family:'Cinzel',serif;font-weight:600;font-size:11px;color:#7a6a50">Note</th>
           </tr>
-          <tr><td style="padding:3px 8px 3px 0">50</td><td style="padding:3px 8px">20%</td><td style="padding:3px 0">low Resolve</td></tr>
-          <tr><td style="padding:3px 8px 3px 0">100</td><td style="padding:3px 8px">40%</td><td style="padding:3px 0">mid Resolve</td></tr>
-          <tr><td style="padding:3px 8px 3px 0">120</td><td style="padding:3px 8px">48%</td><td style="padding:3px 0">typical late-game monk</td></tr>
-          <tr><td style="padding:3px 8px 3px 0">150+</td><td style="padding:3px 8px"><b style="color:var(--rust)">60% (cap)</b></td><td style="padding:3px 0">hard cap</td></tr>
+          <tr><td style="padding:3px 8px 3px 0">50</td><td style="padding:3px 8px">27.5%</td><td style="padding:3px 0">low Resolve</td></tr>
+          <tr><td style="padding:3px 8px 3px 0">100</td><td style="padding:3px 8px">55%</td><td style="padding:3px 0">mid Resolve</td></tr>
+          <tr><td style="padding:3px 8px 3px 0">120</td><td style="padding:3px 8px">66%</td><td style="padding:3px 0">typical late-game monk</td></tr>
+          <tr><td style="padding:3px 8px 3px 0">146+</td><td style="padding:3px 8px"><b style="color:var(--rust)">80% (cap)</b></td><td style="padding:3px 0">hard cap</td></tr>
         </table>
         <div class="carriers-label">Carried by</div>
         <div class="carriers">
           <div class="carrier c-player"><div class="c-dot cd-player"></div>Same player backgrounds as Monastery Training</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hand of Mercy</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hollow Penitent</div>
+          <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Dark Acolyte</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Dark Prior</div>
         </div>
       </div>
@@ -789,31 +788,33 @@
           <span class="perk-name">Energy of Qi</span>
           <span class="perk-source src-aug">Martial Arts Master</span>
         </div>
-        <p class="perk-desc">You have come to know the secret of the energy that flows within every living thing. Your strikes are no longer mere collisions of flesh against flesh — with every motion you release the spiritual force you have gathered, and that force passes clean through any armor.</p>
-        <p class="perk-desc" style="margin-top:6px">But this power is like a candle's flame in the wind: it burns brightest while the body is fresh and full of strength. The more you tire, the dimmer the spark within you grows. To strike a foe stone dead, you must be calm and rested. Rage and ragged breath make poor companions in battle.</p>
-        <p class="perk-desc" style="margin-top:6px">While in the Monk Stance, every melee hit deals additional <span class="perk-number">bonus HP damage</span> (bypassing armor) equal to a random <span class="perk-number">14–18%</span> (rolled per hit) of remaining Stamina, capped at <span class="perk-number">+30 HP</span>. The bonus fades as you tire — Qi flows freely only through a body that is calm and rested.</p>
+        <p class="perk-desc">You know the energy that flows in every living thing and release it with every strike, clean through armor. Like a candle in the wind, it burns brightest in a rested body.</p>
+        <p class="perk-desc" style="margin-top:6px">While in the Monk Stance, every melee hit deals additional <span class="perk-number">bonus HP damage</span> (bypassing armor) equal to a random <span class="perk-number">18–23%</span> (rolled per hit) of remaining Stamina, capped at <span class="perk-number">+40 HP</span>. It is physical damage: every kind of damage reduction works against it.</p>
         <table style="width:100%;border-collapse:collapse;font-size:12px;margin:8px 0 10px;color:#4a3e2a">
           <tr style="border-bottom:0.5px solid #c9b384">
             <th style="text-align:left;padding:3px 8px 3px 0;font-family:'Cinzel',serif;font-weight:600;font-size:11px;color:#7a6a50">State</th>
             <th style="text-align:left;padding:3px 8px;font-family:'Cinzel',serif;font-weight:600;font-size:11px;color:#7a6a50">Bonus HP damage</th>
             <th style="text-align:left;padding:3px 0;font-family:'Cinzel',serif;font-weight:600;font-size:11px;color:#7a6a50">Example</th>
           </tr>
-          <tr><td style="padding:3px 8px 3px 0">Fresh</td><td style="padding:3px 8px">+14 – +18</td><td style="padding:3px 0">MaxFat 100, CurFat 0</td></tr>
-          <tr><td style="padding:3px 8px 3px 0">Half-spent</td><td style="padding:3px 8px">+7 – +9</td><td style="padding:3px 0">MaxFat 100, CurFat 50</td></tr>
+          <tr><td style="padding:3px 8px 3px 0">Fresh</td><td style="padding:3px 8px">+18 – +23</td><td style="padding:3px 0">MaxFat 100, CurFat 0</td></tr>
+          <tr><td style="padding:3px 8px 3px 0">Half-spent</td><td style="padding:3px 8px">+9 – +11</td><td style="padding:3px 0">MaxFat 100, CurFat 50</td></tr>
           <tr><td style="padding:3px 8px 3px 0">Exhausted</td><td style="padding:3px 8px">0</td><td style="padding:3px 0">CurFat ≥ MaxFat</td></tr>
-          <tr><td style="padding:3px 8px 3px 0">High-stamina fresh</td><td style="padding:3px 8px"><b style="color:var(--rust)">+18 – +23</b></td><td style="padding:3px 0">MaxFat 130, CurFat 0</td></tr>
+          <tr><td style="padding:3px 8px 3px 0">High-stamina fresh</td><td style="padding:3px 8px"><b style="color:var(--rust)">+23 – +29</b></td><td style="padding:3px 0">MaxFat 130, CurFat 0</td></tr>
         </table>
-        <p class="perk-desc" style="margin-top:6px">Also raises the unarmed follow-up chance from <span class="perk-number">45%</span> to <span class="perk-number">70%</span>. The Qi bonus does not apply to Monk's Kick — with Qi the kick itself goes straight into Hitpoints.</p>
-        <p class="perk-desc" style="margin-top:6px">After a basic unarmed strike, there is a <span class="perk-number">10%</span> chance to instantly chain a third strike against a <span class="perk-number">random adjacent enemy</span> (other than the original target). The chain strike costs Fatigue but no AP and has a <span class="perk-number">−10%</span> hit chance penalty.</p>
-        <p class="perk-desc" style="margin-top:6px">Also grants the active skill <span class="perk-number">Laying on Hands</span> (once per turn, 6 AP / 40 Fatigue, adjacent allies only), which heals an ally for <span class="perk-number">20%</span> of the monk's current Resolve and removes poisons, bleeds, charm and the hexe's slave hex.</p>
+        <p class="perk-desc" style="margin-top:6px">Also raises the unarmed follow-up chance from <span class="perk-number">55%</span> to <span class="perk-number">80%</span>. The Qi bonus does not apply to Monk's Kick — with Qi the kick itself goes straight into Hitpoints.</p>
+        <p class="perk-desc" style="margin-top:6px">After a basic unarmed strike, there is a <span class="perk-number">15%</span> chance to instantly chain a third strike against a <span class="perk-number">random adjacent enemy</span> (other than the original target). The chain strike costs Fatigue but no AP and has a <span class="perk-number">−10%</span> hit chance penalty.</p>
+        <p class="perk-desc" style="margin-top:6px">Also grants the active skill <span class="perk-number">Laying on Hands</span> (once per battle, 6 AP / 40 Fatigue, adjacent allies only), which heals an ally for <span class="perk-number">80%</span> of the monk's current Resolve and removes poisons, bleeds, charm and the hexe's slave hex.</p>
         <p class="perk-desc" style="margin-top:6px"><strong>Side effect:</strong> Each unarmed strike costs <span class="perk-number">+3</span> additional Fatigue while in Monk Stance (applies to follow-up punches too).</p>
+        <p class="perk-desc" style="margin-top:6px">A <span class="perk-number">Tiny</span> monk in the stance ignores the trait's <span class="perk-number">−10%</span> melee damage penalty.</p>
         <p class="perk-desc" style="margin-top:6px"><em>Requires Monastery Training.</em></p>
         <div class="carriers-label">Carried by</div>
         <div class="carriers">
           <div class="carrier c-player"><div class="c-dot cd-player"></div>Same player backgrounds as Monastery Training</div>
+          <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hollow Pilgrim</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hand of Mercy</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hollow Penitent</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Dark Acolyte</div>
+          <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Dark Prior</div>
         </div>
       </div>
     </div>
@@ -825,21 +826,23 @@
           <span class="perk-source src-aug">Active skill · Energy of Qi</span>
         </div>
         <p class="perk-desc">The monk lays his hands on a wounded comrade and lends him the strength of his spirit.</p>
-        <p class="perk-desc" style="margin-top:6px"><span class="perk-number">6 AP</span> / <span class="perk-number">40 Fatigue</span>, once per turn, <span class="perk-number">adjacent allies only</span> (no self-heal).</p>
-        <p class="perk-desc" style="margin-top:6px">Heals the ally for <span class="perk-number">20%</span> of the <span class="perk-number">monk's</span> current Resolve (130 Resolve heals 26), and removes all poisons (goblin poison included), bleeding, charm and the hexe's slave hex.</p>
+        <p class="perk-desc" style="margin-top:6px"><span class="perk-number">6 AP</span> / <span class="perk-number">40 Fatigue</span>, once per battle, <span class="perk-number">adjacent allies only</span> (no self-heal).</p>
+        <p class="perk-desc" style="margin-top:6px">Heals the ally for <span class="perk-number">80%</span> of the <span class="perk-number">monk's</span> current Resolve (130 Resolve heals 104), and removes all poisons (goblin poison included), bleeding, charm and the hexe's slave hex.</p>
         <div class="carriers-label">Used by</div>
         <div class="carriers">
           <div class="carrier c-player"><div class="c-dot cd-player"></div>Everyone with Energy of Qi</div>
+          <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hollow Pilgrim</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hand of Mercy</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Hollow Penitent</div>
           <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Dark Acolyte</div>
+          <div class="carrier c-cult"><div class="c-dot cd-cult"></div>Dark Prior</div>
         </div>
       </div>
     </div>
   </div>
 
 <div class="footer">
-    Hardened Rogues · Perk Reference Sheet · v1.6.10 · All perks are part of BP_Augmenteds_rf · Requires 
+    Black Pyramid Augmenteds · Perk Reference Sheet · v1.6.14 · All perks are part of BP_Augmenteds_rf · Requires 
     <a href="https://www.nexusmods.com/battlebrothers/mods/765" target="_blank">Reforged</a> + 
     <a href="https://www.nexusmods.com/battlebrothers/mods/794" target="_blank">Hardened</a> + 
     <a href="https://www.nexusmods.com/battlebrothers/mods/986" target="_blank">BP Augmenteds</a>

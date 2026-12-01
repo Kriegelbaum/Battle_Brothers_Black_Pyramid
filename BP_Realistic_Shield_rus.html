@@ -97,7 +97,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
  <div class="orn">Black Pyramid — Realistic Shield</div>
  <h1>BP Realistic Shield</h1>
  <p class="subtitle">Уклонение и блок щитом: два броска вместо одного</p>
- <div class="req">Версия 0.8.4 · Требуется <a href="https://www.nexusmods.com/battlebrothers/mods/765" target="_blank">Reforged</a> · Hardened — по желанию</div>
+ <div class="req">Версия 0.8.5 · Требуется <a href="https://www.nexusmods.com/battlebrothers/mods/765" target="_blank">Reforged</a> · Hardened — по желанию</div>
 </div>
 
 <div class="legend">
@@ -125,7 +125,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
    <li>Ноги и лицо — только уклонение.</li>
    <li>Голова и всё тело — и то и другое, как в ванильной игре.</li></ul></div>
   <div class="card"><h3>Прочность и износ</h3><ul class="dots">
-   <li>Щиты держат в 1,5 раза больше ударов, чем в оригинале.</li>
+   <li>Обычных ударов щит держит в 1,5 раза больше, чем в оригинале, а навыки ломания раскалывают его за то же число ударов.</li>
    <li>Износ зависит от силы удара, оружия и материала щита: секира рубит дерево, молот мнёт металл, стрела едва царапает.</li></ul></div>
  </div>
 </div>
@@ -133,7 +133,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
 <div class="sec"><div class="st">Расчёт удара</div>
  <p class="si">Обозначения: T — шанс попадания, как его считает игра (вся защита, мягкий потолок, пределы, окружение, «везучий», сложность). P1 — тот же шанс без защиты щита. Q — доля промахов, которые в оригинале приходятся в щит. M — обучение (без перка 0,8; перк прибавляет +25%, то есть 1). X — дополнительный блок.</p>
  <div class="row"><div class="rn"><b>1</b><span>Уклонение</span></div><div><div class="pn">Бросок против P1</div><div class="pt">Всё как в игре, только без защиты щита.</div></div></div>
- <div class="row"><div class="rn"><b>2</b><span>Блок</span></div><div><div class="pn">B = 1 − (1 − (1 − T/P1) × M) × (1 − X)</div><div class="pt">Только если удар прошёл уклонение. Сначала точный блок 1 − T/P1, затем обучение и доп. блок.</div></div></div>
+ <div class="row"><div class="rn"><b>2</b><span>Блок</span></div><div><div class="pn">B = (1 − T/P1) × M + X</div><div class="pt">Только если удар прошёл уклонение. Сначала точный блок 1 − T/P1, затем обучение; доп. блок прибавляется сверху, но не поднимает блок выше 95%.</div></div></div>
  <div class="row"><div class="rn"><b>3</b><span>Скользящий</span></div><div><div class="pn">G = (Q − P1 × B) / (1 − P1)</div><div class="pt">Промах по уклонению может всё равно прийтись в щит — чтобы щит получал столько же ударов, сколько в оригинале.</div></div></div>
  <div class="row"><div class="rn"><b>4</b><span>Итог</span></div><div><div class="pn">Попадание = P1 × (1 − B)</div><div class="pt">С перком (M = 1) и без доп. блока (X = 0) это ровно T — шанс оригинальной игры.</div></div></div>
  <div class="note"><b>Пример.</b> Своя защита 30, щит 20, мастерство врага 70. Без мода: 70 − 50 = <b>20%</b>. С модом: мимо уклонения 70 − 30 = 40%, щит блокирует половину — итог те же <b>20%</b>.</div>
@@ -181,15 +181,15 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
     <tr><td>×0,70</td><td>+43%</td><td>5,1 пункта</td></tr>
    </table></div></div>
   <div class="card"><h3>Дополнительный блок</h3>
-   <p class="pt">Кольца, перки, эффекты прибавляют к блоку щита ровно столько пунктов, сколько написано: блок 42% и кольцо +8% — 50%. Бонусы складываются, общий блок не выше 95%. Только со щитом и только против атак, которые щит может блокировать. Для мододелов — поле <b>m.BPS_BlockBonus</b> (в процентах) у любого навыка.</p>
+   <p class="pt">Кольца, перки, эффекты прибавляют к блоку щита ровно столько пунктов, сколько написано: блок 44% и кольцо +6% — 50%. Бонусы складываются; доп. блок не поднимает блок выше 95%. Только со щитом и только против атак, которые щит может блокировать. Для мододелов — поле <b>m.BPS_BlockBonus</b> (в процентах) у любого навыка.</p>
    <div class="tablewrap"><table style="min-width:0">
     <tr><th>Бонус</th><th>Блок 25% →</th><th>40% →</th><th>60% →</th></tr>
     <tr><td>+3%</td><td>28%</td><td>43%</td><td>63%</td></tr>
+    <tr><td>+4%</td><td>29%</td><td>44%</td><td>64%</td></tr>
     <tr><td>+5%</td><td>30%</td><td>45%</td><td>65%</td></tr>
-    <tr><td>+8%</td><td>33%</td><td>48%</td><td>68%</td></tr>
-    <tr><td>+10%</td><td>35%</td><td>50%</td><td>70%</td></tr>
+    <tr><td>+6%</td><td>31%</td><td>46%</td><td>66%</td></tr>
    </table></div>
-   <p class="pt" style="margin-top:6px">Пример: мимо уклонения 40%, щит блокирует 50% — попадание 20%. С кольцом +8% блок 58%, попадание 16,8%.</p></div>
+   <p class="pt" style="margin-top:6px">Пример: мимо уклонения 40%, щит блокирует 50% — попадание 20%. С кольцом +6% блок 56%, попадание 17,6%.</p></div>
  </div>
 
 </div>
@@ -209,7 +209,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
 </div>
 
 <div class="sec"><div class="st">Прочность щитов</div>
- <p class="si">Прочность каждого щита — ванильная ×3,75, и с Hardened, и с одним Reforged без Hardened. Урон по щиту ×2,5, поэтому любой щит выдерживает в 1,5 раза больше ударов, чем в оригинале. Эти ×1,5 заменяют прежний бонус «Эксперта по щитам» (вдвое меньше урона щиту).</p>
+ <p class="si">Прочность каждого щита — ванильная ×3,75, и с Hardened, и с одним Reforged без Hardened. Обычные удары изнашивают щит в среднем на 2,5 прочности, поэтому таких ударов щит держит в 1,5 раза больше, чем в оригинале. Урон навыков ломания вырос так же, как прочность (×3,75), — расколоть щит можно ровно за столько же ударов, сколько в оригинале.</p>
  <div class="tablewrap"><table>
   <tr><th>Щит</th><th>Материал</th><th>Ваниль / Hardened</th><th>С модом</th><th>Reforged без мода</th></tr>
   <tr><td>Орочий тяжёлый</td><td>металл</td><td>72</td><td><b>270</b></td><td>300</td></tr>
@@ -292,34 +292,36 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
 </div>
 
 <div class="sec"><div class="st">Навыки ломания щитов</div>
- <p class="si">Весь прямой урон по щиту ×2,5 при прочности ×3,75: Split Shield и другие навыки, бьющие уроном оружия по щиту, бросок копья, Shatter в Hardened, множители Dismantle (×2), Rattle и Hybridization. Каждый щит держит в 1,5 раза больше таких ударов, чем у необученного бойца в оригинале, и чуть меньше, чем у бойца с прежним «Экспертом» (×2).</p>
+ <p class="si">Прямой урон по щиту ×3,75 — ровно как выросла прочность: Split Shield и другие навыки, бьющие уроном оружия по щиту, бросок копья, Shatter в Hardened, множители Dismantle (×2), Rattle и Hybridization. Поэтому щит раскалывается за то же число ударов, что и в оригинале, и мастерство топора (+50% урона по щиту в ванили и Reforged) работает как раньше. «Эксперт по щитам», как и в оригинале, вдвое снижает урон от этих навыков; обычный износ перк не уменьшает.</p>
  <div class="grid2 two">
   <div class="tablewrap"><table style="min-width:0">
    <tr><th>Оружие</th><th>Урон по щиту: было</th><th>Стало</th></tr>
-   <tr><td>Man Splitter</td><td>42</td><td>105</td></tr>
-   <tr><td>Greataxe, Heavy Rusty Axe</td><td>36</td><td>90</td></tr>
-   <tr><td>Executioner's Sword (Hardened)</td><td>32</td><td>80</td></tr>
-   <tr><td>Battle Axe, топоры драугров (Hardened)</td><td>16–32</td><td>40–80</td></tr>
-   <tr><td>Woodcutter's Axe</td><td>30</td><td>75</td></tr>
-   <tr><td>Throwing Spear</td><td>26</td><td>65</td></tr>
-   <tr><td>Two-Handed Hammer, Flanged Mace, Skull Hammer</td><td>26</td><td>65</td></tr>
-   <tr><td>Bardiche, Longaxe, Pollaxe, Rusty Warblade</td><td>24</td><td>60</td></tr>
-   <tr><td>Two-Handed Mace, Spiked Mace, Mallet, Head Splitter</td><td>20</td><td>50</td></tr>
-   <tr><td>Fighting Axe, Crypt Cleaver, Two-Handed Scimitar</td><td>16</td><td>40</td></tr>
-   <tr><td>Axehammer</td><td>14</td><td>35</td></tr>
-   <tr><td>Handaxe, Crude Axe</td><td>12</td><td>30</td></tr>
-   <tr><td>Hatchet</td><td>8</td><td>20</td></tr>
+   <tr><td>Man Splitter</td><td>42</td><td>158</td></tr>
+   <tr><td>Greataxe, Heavy Rusty Axe</td><td>36</td><td>135</td></tr>
+   <tr><td>Executioner's Sword (Hardened)</td><td>32</td><td>120</td></tr>
+   <tr><td>Battle Axe, топоры драугров (Hardened)</td><td>16–32</td><td>60–120</td></tr>
+   <tr><td>Woodcutter's Axe</td><td>30</td><td>113</td></tr>
+   <tr><td>Throwing Spear</td><td>26</td><td>98</td></tr>
+   <tr><td>Two-Handed Hammer, Flanged Mace, Skull Hammer</td><td>26</td><td>98</td></tr>
+   <tr><td>Bardiche, Longaxe, Pollaxe, Rusty Warblade</td><td>24</td><td>90</td></tr>
+   <tr><td>Two-Handed Mace, Spiked Mace, Mallet, Head Splitter</td><td>20</td><td>75</td></tr>
+   <tr><td>Fighting Axe, Crypt Cleaver, Two-Handed Scimitar</td><td>16</td><td>60</td></tr>
+   <tr><td>Axehammer</td><td>14</td><td>53</td></tr>
+   <tr><td>Handaxe, Crude Axe</td><td>12</td><td>45</td></tr>
+   <tr><td>Hatchet</td><td>8</td><td>30</td></tr>
   </table></div>
   <div class="tablewrap"><table style="min-width:0">
-   <tr><th>Чтобы расколоть целый щит</th><th>Ориг., без перка</th><th>Ориг., с перком</th><th>С модом</th></tr>
-   <tr><td>Woodcutter's Axe по хитеру</td><td>2</td><td>3</td><td>2</td></tr>
-   <tr><td>Greataxe по каплевидному</td><td>2</td><td>3</td><td>2</td></tr>
-   <tr><td>Man Splitter по металлическому круглому</td><td>2</td><td>3</td><td>3</td></tr>
-   <tr><td>Fighting Axe по хитеру</td><td>2</td><td>4</td><td>3</td></tr>
-   <tr><td>Throwing Spear по орочьему тяжёлому</td><td>3</td><td>6</td><td>5</td></tr>
-   <tr><td>Hatchet по деревянному</td><td>3</td><td>6</td><td>5</td></tr>
+   <tr><th>Чтобы расколоть целый щит</th><th>Ориг., без перка</th><th>Ориг., с перком</th><th>Мод, без перка</th><th>Мод, с перком</th></tr>
+   <tr><td>Fighting Axe по баклеру</td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+   <tr><td>Fighting Axe по хитеру</td><td>2</td><td>4</td><td>2</td><td>4</td></tr>
+   <tr><td>Fighting Axe + мастерство по сипару</td><td>3</td><td>5</td><td>3</td><td>5</td></tr>
+   <tr><td>Woodcutter's Axe по хитеру</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+   <tr><td>Greataxe по каплевидному</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+   <tr><td>Man Splitter по металлическому круглому</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+   <tr><td>Throwing Spear по орочьему тяжёлому</td><td>3</td><td>6</td><td>3</td><td>6</td></tr>
+   <tr><td>Hatchet по деревянному</td><td>3</td><td>6</td><td>3</td><td>6</td></tr>
   </table>
-  <p class="pt" style="margin-top:8px">При крупных ударах число иногда не меняется (1,5 удара округляются до двух), но после первого удара щиту остаётся больше прочности, и обычные удары доломать его труднее.</p></div>
+  <p class="pt" style="margin-top:8px">Урон округляется вверх, поэтому в редких пограничных случаях щит раскалывается на один удар раньше, чем в оригинале, но никогда позже.</p></div>
  </div>
 </div>
 
@@ -386,7 +388,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
  <p class="si">Одно правило и с Hardened, и с одним Reforged. Монстры, которых игра сама делает специалистами по щитам, считаются обученными.</p>
  <div class="tablewrap"><table>
   <tr><th>Что давал перк</th><th>Hardened</th><th>Reforged без Hardened</th><th>С модом</th></tr>
-  <tr><td>Вдвое меньше урона щиту</td><td>да</td><td>да</td><td>нет: все щиты прочнее в 1,5 раза</td></tr>
+  <tr><td>Вдвое меньше урона щиту</td><td>да</td><td>да</td><td>только от навыков ломания; обычный износ — нет</td></tr>
   <tr><td>+25% к защите щита</td><td>нет</td><td>да</td><td>нет</td></tr>
   <tr><td>Промахи не добавляют усталости</td><td>нет</td><td>да</td><td>нет</td></tr>
   <tr><td>Cover Ally</td><td>да</td><td>да</td><td>да</td></tr>
@@ -421,7 +423,8 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
    <li>Работает одинаково с Hardened и с Reforged без Hardened.</li>
    <li>Отдельный мод: убрали — в игре всё как было.</li></ul></div>
   <div class="card"><h3>Чёрная Пирамида</h3><ul class="dots">
-   <li>Совместим со всеми модами Пирамиды, включая щиты Радаманта (шипы, бонус к Rebuke): удар в щит для них остаётся ударом в щит.</li></ul></div>
+   <li>Совместим со всеми модами Пирамиды, включая щиты Радаманта (шипы, бонус к Rebuke): удар в щит для них остаётся ударом в щит.</li>
+   <li>Легендарным кольцам может выпасть свойство «Шанс блока щитом +3–6%»; оно появляется только с этим модом.</li></ul></div>
   <div class="card"><h3>Warhorse RF</h3><ul class="dots">
    <li>Верхом щит блокирует только удары по всаднику; удар, ушедший в коня, встречает лишь защиту коня.</li>
    <li>Щит можно поднять («Стена щитов»), остальные умения щита верхом недоступны.</li>

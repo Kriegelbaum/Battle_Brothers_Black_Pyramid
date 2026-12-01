@@ -97,7 +97,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
  <div class="orn">Black Pyramid — Realistic Shield</div>
  <h1>BP Realistic Shield</h1>
  <p class="subtitle">Evasion and shield block: two rolls instead of one</p>
- <div class="req">Version 0.8.4 · Requires <a href="https://www.nexusmods.com/battlebrothers/mods/765" target="_blank">Reforged</a> · Hardened optional</div>
+ <div class="req">Version 0.8.5 · Requires <a href="https://www.nexusmods.com/battlebrothers/mods/765" target="_blank">Reforged</a> · Hardened optional</div>
 </div>
 
 <div class="legend">
@@ -125,7 +125,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
    <li>Legs and face: only evasion.</li>
    <li>Head and whole body: both, as in the vanilla game.</li></ul></div>
   <div class="card"><h3>Durability and wear</h3><ul class="dots">
-   <li>Shields take 1.5 times as many blows as in the original game.</li>
+   <li>A shield takes 1.5 times as many normal blows as in the original game, while shield-breaking skills split it in the same number of blows.</li>
    <li>Wear depends on the blow's strength, the weapon and the shield's material: an axe splits wood, a hammer dents metal, an arrow barely scratches.</li></ul></div>
  </div>
 </div>
@@ -133,7 +133,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
 <div class="sec"><div class="st">How a blow is resolved</div>
  <p class="si">Notation: T is the hit chance as the game computes it (all defense, soft cap, limits, surrounding, Lucky, difficulty). P1 is the same chance without the shield's defense. Q is the share of misses that land on the shield in the original game. M is training (0.8 without the perk; the perk adds +25%, making it 1). X is extra block.</p>
  <div class="row"><div class="rn"><b>1</b><span>Evasion</span></div><div><div class="pn">Roll against P1</div><div class="pt">Everything as in the game, only without the shield's defense.</div></div></div>
- <div class="row"><div class="rn"><b>2</b><span>Block</span></div><div><div class="pn">B = 1 − (1 − (1 − T/P1) × M) × (1 − X)</div><div class="pt">Only if the blow got past evasion. First the exact block 1 − T/P1, then training and extra block.</div></div></div>
+ <div class="row"><div class="rn"><b>2</b><span>Block</span></div><div><div class="pn">B = (1 − T/P1) × M + X</div><div class="pt">Only if the blow got past evasion. First the exact block 1 − T/P1, then training; the extra block is added on top, but it never raises the block above 95%.</div></div></div>
  <div class="row"><div class="rn"><b>3</b><span>Glancing</span></div><div><div class="pn">G = (Q − P1 × B) / (1 − P1)</div><div class="pt">A blow that missed evasion can still land on the shield, so that the shield takes as many blows as in the original game.</div></div></div>
  <div class="row"><div class="rn"><b>4</b><span>Result</span></div><div><div class="pn">Hit = P1 × (1 − B)</div><div class="pt">With the perk (M = 1) and no extra block (X = 0) this is exactly T, the original game's chance.</div></div></div>
  <div class="note"><b>Example.</b> Own defense 30, shield 20, enemy skill 70. Without the mod: 70 − 50 = <b>20%</b>. With the mod: past evasion 70 − 30 = 40%, the shield blocks half, and the result is the same <b>20%</b>.</div>
@@ -181,15 +181,15 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
     <tr><td>×0.70</td><td>+43%</td><td>5.1 points</td></tr>
    </table></div></div>
   <div class="card"><h3>Extra block</h3>
-   <p class="pt">Rings, perks and effects add exactly as many points to the shield's block as written: a 42% block with a +8% ring is 50%. Bonuses add up; the total block is capped at 95%. Only with a shield and only against attacks a shield can block. For modders: the field <b>m.BPS_BlockBonus</b> (in percent) on any skill.</p>
+   <p class="pt">Rings, perks and effects add exactly as many points to the shield's block as written: a 44% block with a +6% ring is 50%. Bonuses add up; extra block never raises the block above 95%. Only with a shield and only against attacks a shield can block. For modders: the field <b>m.BPS_BlockBonus</b> (in percent) on any skill.</p>
    <div class="tablewrap"><table style="min-width:0">
     <tr><th>Bonus</th><th>Block 25% →</th><th>40% →</th><th>60% →</th></tr>
     <tr><td>+3%</td><td>28%</td><td>43%</td><td>63%</td></tr>
+    <tr><td>+4%</td><td>29%</td><td>44%</td><td>64%</td></tr>
     <tr><td>+5%</td><td>30%</td><td>45%</td><td>65%</td></tr>
-    <tr><td>+8%</td><td>33%</td><td>48%</td><td>68%</td></tr>
-    <tr><td>+10%</td><td>35%</td><td>50%</td><td>70%</td></tr>
+    <tr><td>+6%</td><td>31%</td><td>46%</td><td>66%</td></tr>
    </table></div>
-   <p class="pt" style="margin-top:6px">Example: 40% past evasion, the shield blocks 50%, a 20% hit. With a +8% ring the block is 58%, a 16.8% hit.</p></div>
+   <p class="pt" style="margin-top:6px">Example: 40% past evasion, the shield blocks 50%, a 20% hit. With a +6% ring the block is 56%, a 17.6% hit.</p></div>
  </div>
 </div>
 
@@ -208,7 +208,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
 </div>
 
 <div class="sec"><div class="st">Shield durability</div>
- <p class="si">Every shield's durability is vanilla ×3.75, both with Hardened and with Reforged without Hardened. Damage to shields is ×2.5, so any shield takes 1.5 times as many blows as in the original game. This ×1.5 replaces Shield Expert's old bonus (half damage to the shield).</p>
+ <p class="si">Every shield's durability is vanilla ×3.75, both with Hardened and with Reforged without Hardened. A normal blow wears a shield by 2.5 on average, so a shield takes 1.5 times as many of them as in the original game. Shield-breaking skills deal damage grown as much as the durability (×3.75), so a shield splits in exactly as many blows as in the original game.</p>
  <div class="tablewrap"><table>
   <tr><th>Shield</th><th>Material</th><th>Vanilla / Hardened</th><th>With the mod</th><th>Reforged without the mod</th></tr>
   <tr><td>Heavy Orc Shield</td><td>metal</td><td>72</td><td><b>270</b></td><td>300</td></tr>
@@ -291,34 +291,36 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
 </div>
 
 <div class="sec"><div class="st">Shield-breaking skills</div>
- <p class="si">All direct damage to shields is ×2.5 with durability ×3.75: Split Shield and other skills that hit shields with weapon damage, thrown spears, Shatter in Hardened, and the multipliers of Dismantle (×2), Rattle and Hybridization. Every shield takes 1.5 times as many such blows as an untrained fighter's did in the original game, and slightly fewer than with the old Shield Expert (×2).</p>
+ <p class="si">Direct damage to shields is ×3.75, exactly as much as the durability grew: Split Shield and other skills that hit shields with weapon damage, thrown spears, Shatter in Hardened, and the multipliers of Dismantle (×2), Rattle and Hybridization. So a shield splits in the same number of blows as in the original game, and Axe Mastery (+50% shield damage in vanilla and Reforged) works as before. As in the original game, Shield Expert halves the damage of these skills; it does not reduce normal wear.</p>
  <div class="grid2 two">
   <div class="tablewrap"><table style="min-width:0">
    <tr><th>Weapon</th><th>Shield damage: before</th><th>Now</th></tr>
-   <tr><td>Man Splitter</td><td>42</td><td>105</td></tr>
-   <tr><td>Greataxe, Heavy Rusty Axe</td><td>36</td><td>90</td></tr>
-   <tr><td>Executioner's Sword (Hardened)</td><td>32</td><td>80</td></tr>
-   <tr><td>Battle Axe, draugr axes (Hardened)</td><td>16–32</td><td>40–80</td></tr>
-   <tr><td>Woodcutter's Axe</td><td>30</td><td>75</td></tr>
-   <tr><td>Throwing Spear</td><td>26</td><td>65</td></tr>
-   <tr><td>Two-Handed Hammer, Flanged Mace, Skull Hammer</td><td>26</td><td>65</td></tr>
-   <tr><td>Bardiche, Longaxe, Pollaxe, Rusty Warblade</td><td>24</td><td>60</td></tr>
-   <tr><td>Two-Handed Mace, Spiked Mace, Mallet, Head Splitter</td><td>20</td><td>50</td></tr>
-   <tr><td>Fighting Axe, Crypt Cleaver, Two-Handed Scimitar</td><td>16</td><td>40</td></tr>
-   <tr><td>Axehammer</td><td>14</td><td>35</td></tr>
-   <tr><td>Handaxe, Crude Axe</td><td>12</td><td>30</td></tr>
-   <tr><td>Hatchet</td><td>8</td><td>20</td></tr>
+   <tr><td>Man Splitter</td><td>42</td><td>158</td></tr>
+   <tr><td>Greataxe, Heavy Rusty Axe</td><td>36</td><td>135</td></tr>
+   <tr><td>Executioner's Sword (Hardened)</td><td>32</td><td>120</td></tr>
+   <tr><td>Battle Axe, draugr axes (Hardened)</td><td>16–32</td><td>60–120</td></tr>
+   <tr><td>Woodcutter's Axe</td><td>30</td><td>113</td></tr>
+   <tr><td>Throwing Spear</td><td>26</td><td>98</td></tr>
+   <tr><td>Two-Handed Hammer, Flanged Mace, Skull Hammer</td><td>26</td><td>98</td></tr>
+   <tr><td>Bardiche, Longaxe, Pollaxe, Rusty Warblade</td><td>24</td><td>90</td></tr>
+   <tr><td>Two-Handed Mace, Spiked Mace, Mallet, Head Splitter</td><td>20</td><td>75</td></tr>
+   <tr><td>Fighting Axe, Crypt Cleaver, Two-Handed Scimitar</td><td>16</td><td>60</td></tr>
+   <tr><td>Axehammer</td><td>14</td><td>53</td></tr>
+   <tr><td>Handaxe, Crude Axe</td><td>12</td><td>45</td></tr>
+   <tr><td>Hatchet</td><td>8</td><td>30</td></tr>
   </table></div>
   <div class="tablewrap"><table style="min-width:0">
-   <tr><th>To split an intact shield</th><th>Orig., no perk</th><th>Orig., with perk</th><th>With the mod</th></tr>
-   <tr><td>Woodcutter's Axe vs Heater</td><td>2</td><td>3</td><td>2</td></tr>
-   <tr><td>Greataxe vs Kite</td><td>2</td><td>3</td><td>2</td></tr>
-   <tr><td>Man Splitter vs Metal Round</td><td>2</td><td>3</td><td>3</td></tr>
-   <tr><td>Fighting Axe vs Heater</td><td>2</td><td>4</td><td>3</td></tr>
-   <tr><td>Throwing Spear vs Heavy Orc</td><td>3</td><td>6</td><td>5</td></tr>
-   <tr><td>Hatchet vs Wooden</td><td>3</td><td>6</td><td>5</td></tr>
+   <tr><th>To split an intact shield</th><th>Orig., no perk</th><th>Orig., with perk</th><th>Mod, no perk</th><th>Mod, with perk</th></tr>
+   <tr><td>Fighting Axe vs Buckler</td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+   <tr><td>Fighting Axe vs Heater</td><td>2</td><td>4</td><td>2</td><td>4</td></tr>
+   <tr><td>Fighting Axe + Axe Mastery vs Sipar</td><td>3</td><td>5</td><td>3</td><td>5</td></tr>
+   <tr><td>Woodcutter's Axe vs Heater</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+   <tr><td>Greataxe vs Kite</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+   <tr><td>Man Splitter vs Metal Round</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+   <tr><td>Throwing Spear vs Heavy Orc</td><td>3</td><td>6</td><td>3</td><td>6</td></tr>
+   <tr><td>Hatchet vs Wooden</td><td>3</td><td>6</td><td>3</td><td>6</td></tr>
   </table>
-  <p class="pt" style="margin-top:8px">With big blows the count sometimes stays the same (1.5 blows round up to two), but after the first blow the shield has more durability left, and normal blows have a harder time finishing it off.</p></div>
+  <p class="pt" style="margin-top:8px">Damage is rounded up, so in rare edge cases a shield splits one blow sooner than in the original game, never later.</p></div>
  </div>
 </div>
 
@@ -385,7 +387,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
  <p class="si">One rule both with Hardened and with Reforged alone. Monsters the game itself makes shield specialists count as trained.</p>
  <div class="tablewrap"><table>
   <tr><th>What the perk gave</th><th>Hardened</th><th>Reforged without Hardened</th><th>With the mod</th></tr>
-  <tr><td>Half damage to the shield</td><td>yes</td><td>yes</td><td>no: all shields are 1.5 times sturdier</td></tr>
+  <tr><td>Half damage to the shield</td><td>yes</td><td>yes</td><td>only from shield-breaking skills; not normal wear</td></tr>
   <tr><td>+25% shield defense</td><td>no</td><td>yes</td><td>no</td></tr>
   <tr><td>Misses build no fatigue</td><td>no</td><td>yes</td><td>no</td></tr>
   <tr><td>Cover Ally</td><td>yes</td><td>yes</td><td>yes</td></tr>
@@ -420,7 +422,8 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
    <li>Works the same with Hardened and with Reforged without Hardened.</li>
    <li>A separate mod: remove it and the game is as it was.</li></ul></div>
   <div class="card"><h3>Black Pyramid</h3><ul class="dots">
-   <li>Compatible with all Pyramid mods, including Radamant's shields (thorns, Rebuke bonus): a blow on the shield is still a blow on the shield for them.</li></ul></div>
+   <li>Compatible with all Pyramid mods, including Radamant's shields (thorns, Rebuke bonus): a blow on the shield is still a blow on the shield for them.</li>
+   <li>Legendary rings can roll the property "Shield Block Chance +3–6%"; it only appears with this mod installed.</li></ul></div>
   <div class="card"><h3>Warhorse RF</h3><ul class="dots">
    <li>On horseback the shield blocks only blows aimed at the rider; a blow that goes to the horse meets only the horse's defense.</li>
    <li>The shield can be raised (Shieldwall); the other shield skills stay unavailable on horseback.</li>
