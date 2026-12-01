@@ -97,7 +97,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
  <div class="orn">Black Pyramid — Realistic Shield</div>
  <h1>BP Realistic Shield</h1>
  <p class="subtitle">Evasion and shield block: two rolls instead of one</p>
- <div class="req">Version 0.8.3 · Requires <a href="https://www.nexusmods.com/battlebrothers/mods/765" target="_blank">Reforged</a> · Hardened optional</div>
+ <div class="req">Version 0.8.4 · Requires <a href="https://www.nexusmods.com/battlebrothers/mods/765" target="_blank">Reforged</a> · Hardened optional</div>
 </div>
 
 <div class="legend">
@@ -181,14 +181,15 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
     <tr><td>×0.70</td><td>+43%</td><td>5.1 points</td></tr>
    </table></div></div>
   <div class="card"><h3>Extra block</h3>
-   <p class="pt">Rings, perks, effects: the shield stops another X% of the blows that got past it. Bonuses add up, capped at 90%. Only with a shield and only against attacks a shield can block. For modders: the field <b>m.BPS_BlockBonus</b> (in percent) on any skill.</p>
+   <p class="pt">Rings, perks and effects add exactly as many points to the shield's block as written: a 42% block with a +8% ring is 50%. Bonuses add up; the total block is capped at 95%. Only with a shield and only against attacks a shield can block. For modders: the field <b>m.BPS_BlockBonus</b> (in percent) on any skill.</p>
    <div class="tablewrap"><table style="min-width:0">
-    <tr><th>Bonus</th><th>Hits</th><th>20% →</th><th>40% →</th></tr>
-    <tr><td>+3%</td><td>×0.97</td><td>19.4%</td><td>38.8%</td></tr>
-    <tr><td>+5%</td><td>×0.95</td><td>19.0%</td><td>38.0%</td></tr>
-    <tr><td>+10%</td><td>×0.90</td><td>18.0%</td><td>36.0%</td></tr>
-    <tr><td>+15%</td><td>×0.85</td><td>17.0%</td><td>34.0%</td></tr>
-   </table></div></div>
+    <tr><th>Bonus</th><th>Block 25% →</th><th>40% →</th><th>60% →</th></tr>
+    <tr><td>+3%</td><td>28%</td><td>43%</td><td>63%</td></tr>
+    <tr><td>+5%</td><td>30%</td><td>45%</td><td>65%</td></tr>
+    <tr><td>+8%</td><td>33%</td><td>48%</td><td>68%</td></tr>
+    <tr><td>+10%</td><td>35%</td><td>50%</td><td>70%</td></tr>
+   </table></div>
+   <p class="pt" style="margin-top:6px">Example: 40% past evasion, the shield blocks 50%, a 20% hit. With a +8% ring the block is 58%, a 16.8% hit.</p></div>
  </div>
 </div>
 
