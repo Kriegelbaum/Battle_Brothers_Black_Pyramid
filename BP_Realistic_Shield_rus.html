@@ -1,0 +1,445 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Pyramid — BP Realistic Shield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+ --ink:#1a1410;--parchment:#f5edd8;--parch2:#ede0c4;--gold:#b8892a;--rust:#8b3a1e;--steel:#4a5568;--bg:#2a1f14;--bg2:#3d2a18;
+ --hell:#a32a14;--ember:#c9561c;--ash:#5a4a3a;--pump:#c46a12;--muted:#7a6a50}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#140e09;--bg2:#24180d}}
+:root[data-theme="dark"]{--bg:#140e09;--bg2:#24180d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);background-image:radial-gradient(ellipse at 20% 10%,var(--bg2) 0%,transparent 60%),radial-gradient(ellipse at 80% 90%,#2a0e06 0%,transparent 60%);
+ min-height:100vh;padding:40px 16px;font-family:'EB Garamond',Georgia,'Times New Roman',serif;color:var(--ink);font-size:16px;line-height:1.55}
+.page{max-width:940px;margin:0 auto;background:var(--parchment);border:1px solid #c4a96a;box-shadow:0 8px 40px rgba(0,0,0,.5),inset 0 0 80px rgba(184,137,42,.06);padding:48px clamp(18px,5vw,52px) 56px;position:relative}
+.page::before,.page::after{content:'';position:absolute;border:1px solid var(--gold);pointer-events:none}
+.page::before{inset:12px;opacity:.4}.page::after{inset:15px;opacity:.15}
+.header{text-align:center;margin-bottom:28px;padding-bottom:22px;border-bottom:1px solid var(--gold)}
+.orn{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
+h1{font-family:'Cinzel',Georgia,serif;font-size:clamp(26px,5vw,34px);color:var(--rust);line-height:1.15}
+.subtitle{font-style:italic;color:var(--steel);font-size:16px;margin-top:4px}
+.req{margin-top:14px;font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.req a{color:var(--rust);text-decoration:none}
+.hero{display:flex;justify-content:center;align-items:flex-end;gap:clamp(4px,1.6vw,16px);margin:22px auto 0;flex-wrap:nowrap}
+.hero img{flex:0 1 auto;min-width:0;max-width:calc((100% - 6 * clamp(4px,1.6vw,16px)) / 7);object-fit:contain;object-position:50% 100%;height:clamp(60px,12vw,140px);width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+.hero img.tall{height:clamp(60px,12vw,140px)}
+.legend{margin-bottom:28px;padding:16px 20px;background:rgba(184,137,42,.07);border:.5px solid rgba(184,137,42,.35);font-size:16px;color:#3a2f1e}
+.legend p+p{margin-top:8px}
+.legend b,.sec b{color:var(--rust)}
+.sec{margin-top:36px}
+.st{font-family:'Cinzel',Georgia,serif;font-size:18px;color:var(--rust);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.st::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--gold),transparent);opacity:.6}
+.si{font-style:italic;color:var(--steel);margin-bottom:14px}
+.ic{width:44px;height:44px;flex:0 0 44px;border-radius:50%;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.ic.sq{border-radius:4px}.ic.ph{display:inline-block;background:transparent;box-shadow:none}
+.ic.or{border-radius:0;box-shadow:none;width:46px;height:46px;flex-basis:46px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grid2.two{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.card{background:rgba(255,255,255,.35);border:.5px solid rgba(184,137,42,.4);padding:14px 16px}
+.card h3{font-family:'Cinzel',Georgia,serif;font-size:14px;color:var(--rust);margin-bottom:6px;letter-spacing:.04em}
+ul.dots{list-style:none}ul.dots li{padding-left:16px;position:relative;margin:4px 0}
+ul.dots li::before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:10px;top:5px}
+.forms{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px}
+.form{background:rgba(255,255,255,.4);border:1px solid rgba(0,0,0,.08);border-top:4px solid var(--hell);padding:14px 14px 10px;display:flex;flex-direction:column}
+.form.old{border-top-color:var(--ash)}.form.radam{border-top-color:#7a1020;background:rgba(122,16,32,.05)}.form.shaman{border-top-color:var(--ember)}.form.pump{border-top-color:var(--pump)}.form.bomb{border-top-color:#2b2b2b}
+.portrait{display:flex;justify-content:center;align-items:flex-end;margin:-2px 0 6px;background:radial-gradient(ellipse at 50% 85%,rgba(163,42,20,.16) 0%,transparent 65%)}
+.portrait img{max-width:100%;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+
+.fhead{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.fname{font-family:'Cinzel',Georgia,serif;font-size:20px;color:var(--ink);line-height:1.2}
+.ftag{font-style:italic;color:var(--steel);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;margin:4px 0 8px;padding:8px 10px;background:rgba(184,137,42,.07);border:.5px solid rgba(184,137,42,.3)}
+.stat{display:flex;justify-content:space-between;gap:6px;font-size:14px}
+.stat span{font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.stat b{color:var(--ink);font-weight:600}
+.frow{display:grid;grid-template-columns:78px 44px 1fr;gap:10px;align-items:start;padding:8px 0;border-top:.5px dashed rgba(184,137,42,.4)}
+.flabel{font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.pn{font-weight:600;color:var(--ink)}.pt{font-size:14.5px;color:#3a2f1e}
+.who{font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:.06em;color:var(--muted);margin-left:8px;text-transform:uppercase;font-weight:400}
+.row{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 0;border-top:.5px solid rgba(184,137,42,.35)}
+.rn{font-family:'Cinzel',Georgia,serif;color:var(--rust)}.rn b{display:block;font-size:26px;line-height:1}.rn span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.perk{display:flex;gap:10px;align-items:flex-start}
+.skill{display:grid;grid-template-columns:56px 1fr;gap:14px;padding:14px 0;border-top:.5px solid rgba(184,137,42,.35)}
+.skill img{width:56px;height:56px;border-radius:4px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.skill .meta{font-family:'Cinzel',Georgia,serif;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:1px 0 4px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;min-width:560px}
+th{font-family:'Cinzel',Georgia,serif;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--rust);text-align:left;border-bottom:1px solid var(--gold);padding:6px 8px}
+td{padding:6px 8px;border-bottom:.5px solid rgba(184,137,42,.3)}
+td.n{white-space:nowrap}
+.weap{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.weap .pics{display:flex;gap:10px;align-items:flex-end;justify-content:center;min-height:90px;padding:4px 0 6px;border-bottom:.5px dashed rgba(184,137,42,.4)}
+.weap .pics img{height:84px;width:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.weap .pics.staff img{height:104px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:13.5px;padding:2px 9px;border:.5px solid rgba(184,137,42,.5);background:rgba(184,137,42,.08);border-radius:999px}
+.evimg{display:block;width:100%;max-width:200px;margin:8px auto 8px;border:1px solid rgba(184,137,42,.5);border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.chain{counter-reset:step;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;padding:12px 14px;background:rgba(255,255,255,.35);border:.5px solid rgba(184,137,42,.4)}
+.step img{width:150px;height:150px;border:1px solid rgba(184,137,42,.5);border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.step .when{font-family:'Cinzel',Georgia,serif;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.step h3{font-family:'Cinzel',Georgia,serif;font-size:16px;color:var(--rust);margin:2px 0 6px;letter-spacing:.04em}
+.step.noimg{grid-template-columns:1fr}
+.card.prince{position:relative;border-left:3px solid var(--hell);background:linear-gradient(to right,rgba(163,42,20,.07),rgba(255,255,255,.35) 60%)}
+.soon{position:absolute;top:12px;right:14px;font-family:'Cinzel',Georgia,serif;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--hell);border:.5px solid var(--hell);padding:2px 8px;border-radius:999px;background:rgba(163,42,20,.06)}
+.note{margin-top:12px;padding:10px 14px;border-left:3px solid var(--hell);background:rgba(163,42,20,.06);font-size:15px;color:#3a2f1e}
+.foot{margin-top:40px;text-align:center;font-style:italic;color:var(--muted);font-size:14px;border-top:1px solid var(--gold);padding-top:16px}
+@media (max-width:560px){.row{grid-template-columns:1fr}.frow{grid-template-columns:44px 1fr}.flabel{grid-column:1 / -1}
+ .step{grid-template-columns:1fr}.step img{margin:0 auto;display:block}.stats{grid-template-columns:repeat(2,1fr)}}
+
+.keynums{margin:18px auto 0;max-width:640px;text-align:left}
+table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.blows td{padding:6px 4px}
+</style></head><body><div class="page">
+<div class="header">
+ <div class="orn">Black Pyramid — Realistic Shield</div>
+ <h1>BP Realistic Shield</h1>
+ <p class="subtitle">Уклонение и блок щитом: два броска вместо одного</p>
+ <div class="req">Версия 0.8.3 · Требуется <a href="https://www.nexusmods.com/battlebrothers/mods/765" target="_blank">Reforged</a> · Hardened — по желанию</div>
+</div>
+
+<div class="legend">
+ <p><b>Как работает защита щитовика в ванилле?</b> Защита щита линейно прибавляется к защите бойца, и всё решает один бросок против общей цифры. Если до попадания не хватило совсем немного (меньше двух защит щита), удар приходится в щит и снимает 1 прочности. Игрок видит одно слово «промах» — и не знает, уклонился боец сам или удар принял щит, сколько работы делает щит и почему стрела изнашивает его так же, как секира.</p>
+ <p><b>Для чего создан мод?</b> С модом щит — отдельный рубеж обороны. Сначала бросок на <b>уклонение</b> (своя защита бойца), затем, если боец не смог уклониться и удар прошёл, — бросок на <b>блок щитом</b>. Оба броска видны в подсказке атаки и в журнале. Для бойца с перком «Эксперт по щитам» шансы попасть, попасть в щит и промахнуться <b>ровно такие же, как в игре без мода</b>. Баланс меняется следующим образом: необученные щитовики слабее, щиты прочнее, износ зависит от оружия, поражающего щит, и материала щита.</p>
+</div>
+
+<div class="sec"><div class="st">Что делает мод</div>
+ <div class="grid2 two">
+  <div class="card"><h3>Два броска</h3><ul class="dots">
+   <li>Сначала уклонение, потом блок щитом.</li>
+   <li>Шанс над головой врага и решения противников — итоговые, с учётом обучения и доп. блока.</li></ul></div>
+  <div class="card"><h3>Щит не даёт защиты</h3><ul class="dots">
+   <li>В окне персонажа и в подсказке врага — только своя защита бойца (уклонение).</li>
+   <li>Щит работает как шанс блока.</li>
+   <li>На щите вместо «Ближняя защита X» и «Дальняя защита X» написан шанс блока этим щитом для ближних и дальних атак.</li></ul></div>
+  <div class="card"><h3>Обучение</h3><ul class="dots">
+   <li>Стандарт — блок без перка.</li>
+   <li>«Эксперт по щитам» прибавляет <b>+25%</b> к блоку: обученный боец блокирует как в оригинале, по нему попадают в среднем на 3,4 пункта реже.</li></ul></div>
+  <div class="card"><h3>Беспомощный не блокирует</h3><ul class="dots">
+   <li>Оглушённый, спящий, «в ужасе», «в кошмаре» или бегущий боец не успевает закрыться щитом.</li>
+   <li>По нему попадают так же часто, как мимо одного уклонения.</li></ul></div>
+  <div class="card"><h3>Травмы по смыслу</h3><ul class="dots">
+   <li>Рука со щитом — режет только блок.</li>
+   <li>Ноги и лицо — только уклонение.</li>
+   <li>Голова и всё тело — и то и другое, как в ванильной игре.</li></ul></div>
+  <div class="card"><h3>Прочность и износ</h3><ul class="dots">
+   <li>Щиты держат в 1,5 раза больше ударов, чем в оригинале.</li>
+   <li>Износ зависит от силы удара, оружия и материала щита: секира рубит дерево, молот мнёт металл, стрела едва царапает.</li></ul></div>
+ </div>
+</div>
+
+<div class="sec"><div class="st">Расчёт удара</div>
+ <p class="si">Обозначения: T — шанс попадания, как его считает игра (вся защита, мягкий потолок, пределы, окружение, «везучий», сложность). P1 — тот же шанс без защиты щита. Q — доля промахов, которые в оригинале приходятся в щит. M — обучение (без перка 0,8; перк прибавляет +25%, то есть 1). X — дополнительный блок.</p>
+ <div class="row"><div class="rn"><b>1</b><span>Уклонение</span></div><div><div class="pn">Бросок против P1</div><div class="pt">Всё как в игре, только без защиты щита.</div></div></div>
+ <div class="row"><div class="rn"><b>2</b><span>Блок</span></div><div><div class="pn">B = 1 − (1 − (1 − T/P1) × M) × (1 − X)</div><div class="pt">Только если удар прошёл уклонение. Сначала точный блок 1 − T/P1, затем обучение и доп. блок.</div></div></div>
+ <div class="row"><div class="rn"><b>3</b><span>Скользящий</span></div><div><div class="pn">G = (Q − P1 × B) / (1 − P1)</div><div class="pt">Промах по уклонению может всё равно прийтись в щит — чтобы щит получал столько же ударов, сколько в оригинале.</div></div></div>
+ <div class="row"><div class="rn"><b>4</b><span>Итог</span></div><div><div class="pn">Попадание = P1 × (1 − B)</div><div class="pt">С перком (M = 1) и без доп. блока (X = 0) это ровно T — шанс оригинальной игры.</div></div></div>
+ <div class="note"><b>Пример.</b> Своя защита 30, щит 20, мастерство врага 70. Без мода: 70 − 50 = <b>20%</b>. С модом: мимо уклонения 70 − 30 = 40%, щит блокирует половину — итог те же <b>20%</b>.</div>
+</div>
+
+<div class="sec"><div class="st">Паспортный блок</div>
+ <p class="si">На щите написан его блок против среднего противника — того, кто проходит уклонение бойца в 60% случаев: паспорт без перка = защита щита ÷ 75, перк прибавляет к нему +25% (защита ÷ 60). В бою блок пересчитывается под врага: против слабых больше, против сильных меньше.</p>
+ <div class="tablewrap"><table>
+  <tr><th>Щит</th><th>Защита</th><th>Без перка</th><th>С перком (+25%)</th><th>Поднятый, с перком</th></tr>
+  <tr><td>Баклер</td><td>10</td><td>13%</td><td>17%</td><td>33%</td></tr>
+  <tr><td>Деревянный, каплевидный, орочий тяжёлый</td><td>15</td><td>20%</td><td>25%</td><td>50%</td></tr>
+  <tr><td>Металлический круглый</td><td>18</td><td>24%</td><td>30%</td><td>60%</td></tr>
+  <tr><td>Хитер; Радамант 01, 04, 08</td><td>20</td><td>27%</td><td>33%</td><td>67%</td></tr>
+  <tr><td>Радамант 05</td><td>23</td><td>31%</td><td>38%</td><td>77%</td></tr>
+  <tr><td>Радамант 02, 07 (ближний бой)</td><td>30</td><td>40%</td><td>50%</td><td>95% (потолок)</td></tr>
+ </table></div>
+ <p class="pt" style="margin-top:8px">Хитер с паспортом 33% (с перком) в бою: против врага, проходящего уклонение в 40% случаев, — 50%; в 60% — 33%; в 80% — 25%.</p>
+</div>
+
+<div class="sec"><div class="st">Опущенный и поднятый щит</div>
+ <p class="si">Поднятый щит удваивает защиту щита, но блок растёт только в 1,5–1,9 раза: мешают мягкий потолок защиты и пределы шанса. Блок считается из реальной защиты, отдельный коэффициент не нужен.</p>
+ <div class="tablewrap"><table>
+  <tr><th>Своя защита</th><th>Щит</th><th>Мастерство врага</th><th>Мимо уклонения</th><th>Опущен, без перка</th><th>Опущен, с перком</th><th>Поднят, без перка</th><th>Поднят, с перком</th></tr>
+  <tr><td>10</td><td>15</td><td>60</td><td>50%</td><td>38% / 24%</td><td>35% / 30%</td><td>26% / 48%</td><td>20% / 60%</td></tr>
+  <tr><td>20</td><td>20</td><td>70</td><td>50%</td><td>34% / 32%</td><td>30% / 40%</td><td>22% / 56%</td><td>15% / 70%</td></tr>
+  <tr><td>30</td><td>20</td><td>70</td><td>40%</td><td>24% / 40%</td><td>20% / 50%</td><td>16% / 60%</td><td>10% / 75%</td></tr>
+  <tr><td>30</td><td>20</td><td>90</td><td>60%</td><td>44% / 27%</td><td>40% / 33%</td><td>36% / 40%</td><td>30% / 50%</td></tr>
+  <tr><td>15</td><td>25</td><td>65</td><td>50%</td><td>30% / 40%</td><td>25% / 50%</td><td>16% / 69%</td><td>7% / 86%</td></tr>
+  <tr><td>40</td><td>20</td><td>100</td><td>60%</td><td>48% / 20%</td><td>45% / 25%</td><td>40% / 33%</td><td>35% / 42%</td></tr>
+  <tr><td>25</td><td>30</td><td>80</td><td>55%</td><td>33% / 41%</td><td>27% / 51%</td><td>21% / 63%</td><td>12% / 78%</td></tr>
+ </table></div>
+ <p class="pt" style="margin-top:8px">В клетках: итоговый шанс попадания / блок.</p>
+ <div class="note"><b>Соседи с поднятыми щитами</b> (+5 каждый) — это бонус строя, и он идёт в <b>уклонение</b>, а не в щит. Защита 30, поднятый щит 20, враг 70, два соседа: мимо уклонения 30% вместо 40%, блок 83%, итог 5% (нижний предел игры) — как в оригинале.</div>
+</div>
+
+<div class="sec"><div class="st">Обучение и дополнительный блок</div>
+ <div class="grid2 two">
+  <div class="card"><h3>Сколько даёт перк</h3>
+   <p class="pt">Средний эффект по типичной смеси боёв (мастерство 50–105, своя защита 0–40, щиты от баклера до Радаманта). Блок без перка — стандарт, перк поднимает его до блока оригинальной игры:</p>
+   <div class="tablewrap"><table style="min-width:0">
+    <tr><th>Блок без перка</th><th>Перк прибавляет</th><th>По обученному попадают реже на</th></tr>
+    <tr><td>×0,85</td><td>+18%</td><td>2,5 пункта</td></tr>
+    <tr><td><b>×0,80 (выбрано)</b></td><td><b>+25%</b></td><td><b>3,4 пункта</b></td></tr>
+    <tr><td>×0,75</td><td>+33%</td><td>4,2 пункта</td></tr>
+    <tr><td>×0,70</td><td>+43%</td><td>5,1 пункта</td></tr>
+   </table></div></div>
+  <div class="card"><h3>Дополнительный блок</h3>
+   <p class="pt">Кольца, перки, эффекты: щит останавливает ещё X% ударов, прошедших мимо него. Бонусы складываются, потолок 90%. Только со щитом и только против атак, которые щит может блокировать. Для мододелов — поле <b>m.BPS_BlockBonus</b> (в процентах) у любого навыка.</p>
+   <div class="tablewrap"><table style="min-width:0">
+    <tr><th>Бонус</th><th>Попадания</th><th>20% →</th><th>40% →</th></tr>
+    <tr><td>+3%</td><td>×0,97</td><td>19,4%</td><td>38,8%</td></tr>
+    <tr><td>+5%</td><td>×0,95</td><td>19,0%</td><td>38,0%</td></tr>
+    <tr><td>+10%</td><td>×0,90</td><td>18,0%</td><td>36,0%</td></tr>
+    <tr><td>+15%</td><td>×0,85</td><td>17,0%</td><td>34,0%</td></tr>
+   </table></div></div>
+ </div>
+
+</div>
+
+<div class="sec"><div class="st">Почему блок не фиксированный</div>
+ <p class="si">Любой постоянный процент блока делает щитовика слабее против слабых врагов и гораздо сильнее против элиты, чем в оригинале.</p>
+ <div class="tablewrap"><table>
+  <tr><th>Мастерство врага</th><th>Опущенный: сдвиг (разброс)</th><th>Поднятый: сдвиг (разброс)</th></tr>
+  <tr><td>50</td><td>+5,6 (0…+10)</td><td>+6,3 (−4…+14)</td></tr>
+  <tr><td>60</td><td>+5,0 (0…+10)</td><td>+7,0 (−2…+13)</td></tr>
+  <tr><td>70</td><td>+2,2 (−5…+7)</td><td>+4,1 (−6…+8)</td></tr>
+  <tr><td>80</td><td>−0,7 (−10…+4)</td><td>−0,6 (−15…+6)</td></tr>
+  <tr><td>90</td><td>−3,6 (−15…+2)</td><td>−5,7 (−23…+3)</td></tr>
+  <tr><td>105</td><td>−9,4 (−27…−1)</td><td>−14,3 (−38…−2)</td></tr>
+ </table></div>
+ <p class="pt" style="margin-top:8px">Лучший постоянный коэффициент (1,65 × защита щита опущенного, 1,45 — поднятого) ошибается на 3,8 и 5,9 пункта в среднем, причём систематически: плюс — по щитовику попадают чаще, чем в оригинале, минус — реже. Против мастера с навыком 105 щитовик почти неуязвим. Усталость эту ошибку не исправит: она зависит от атакующего, а не от защищающегося. Поэтому блок считается точно в каждой атаке, а для колец и перков есть дополнительный блок поверх.</p>
+</div>
+
+<div class="sec"><div class="st">Прочность щитов</div>
+ <p class="si">Прочность каждого щита — ванильная ×3,75, и с Hardened, и с одним Reforged без Hardened. Урон по щиту ×2,5, поэтому любой щит выдерживает в 1,5 раза больше ударов, чем в оригинале. Эти ×1,5 заменяют прежний бонус «Эксперта по щитам» (вдвое меньше урона щиту).</p>
+ <div class="tablewrap"><table>
+  <tr><th>Щит</th><th>Материал</th><th>Ваниль / Hardened</th><th>С модом</th><th>Reforged без мода</th></tr>
+  <tr><td>Орочий тяжёлый</td><td>металл</td><td>72</td><td><b>270</b></td><td>300</td></tr>
+  <tr><td>Линдвурм (крафт)</td><td>металл</td><td>64</td><td><b>240</b></td><td>200</td></tr>
+  <tr><td>Металлический круглый</td><td>металл</td><td>60</td><td><b>225</b></td><td>300</td></tr>
+  <tr><td>Кракен (крафт)</td><td>окованное дерево</td><td>50</td><td><b>188</b></td><td>220</td></tr>
+  <tr><td>Каплевидный</td><td>окованное дерево</td><td>48</td><td><b>180</b></td><td>200</td></tr>
+  <tr><td>Потёртый каплевидный</td><td>окованное дерево</td><td>40</td><td><b>150</b></td><td>80</td></tr>
+  <tr><td>Шрат (крафт)</td><td>дерево</td><td>40</td><td><b>150</b></td><td>150</td></tr>
+  <tr><td>Хитер</td><td>окованное дерево</td><td>32</td><td><b>120</b></td><td>150</td></tr>
+  <tr><td>Деревянный</td><td>дерево</td><td>24</td><td><b>90</b></td><td>100</td></tr>
+  <tr><td>Потёртый хитер</td><td>окованное дерево</td><td>24</td><td><b>90</b></td><td>48</td></tr>
+  <tr><td>Древний башенный</td><td>окованное дерево</td><td>24</td><td><b>90</b></td><td>48</td></tr>
+  <tr><td>Гробовой</td><td>дерево</td><td>20</td><td><b>75</b></td><td>40</td></tr>
+  <tr><td>Южный лёгкий</td><td>дерево</td><td>18</td><td><b>68</b></td><td>40</td></tr>
+  <tr><td>Баклер</td><td>металл</td><td>16</td><td><b>60</b></td><td>30</td></tr>
+  <tr><td>Лёгкий орочий</td><td>дерево</td><td>16</td><td><b>60</b></td><td>80</td></tr>
+  <tr><td>Гоблинский тяжёлый</td><td>дерево</td><td>16</td><td><b>60</b></td><td>40</td></tr>
+  <tr><td>Древний вспомогательный</td><td>дерево</td><td>16</td><td><b>60</b></td><td>32</td></tr>
+  <tr><td>Старый деревянный</td><td>дерево</td><td>16</td><td><b>60</b></td><td>40</td></tr>
+  <tr><td>Гоблинский лёгкий</td><td>дерево</td><td>12</td><td><b>45</b></td><td>24</td></tr>
+  <tr><td>Радамант 05</td><td>металл</td><td>84</td><td><b>315</b></td><td>—</td></tr>
+  <tr><td>Радамант 01, 03, 06</td><td>металл</td><td>70</td><td><b>263</b></td><td>—</td></tr>
+  <tr><td>Радамант 08</td><td>металл</td><td>66</td><td><b>248</b></td><td>—</td></tr>
+  <tr><td>Радамант 04</td><td>металл</td><td>62</td><td><b>233</b></td><td>—</td></tr>
+  <tr><td>Радамант 02, 07</td><td>металл</td><td>47</td><td><b>176</b></td><td>—</td></tr>
+ </table></div>
+ <ul class="dots" style="margin-top:10px">
+  <li>Единый множитель сохраняет ванильные соотношения. В Reforged они нарушены (×2…×5): орочий тяжёлый равен металлическому круглому, линдвурм слабее него.</li>
+  <li><b>Именные щиты</b> сохраняют свой ролл прочности поверх новой прочности базового щита.</li>
+  <li><b>Старые сейвы:</b> доля износа сохраняется. Каплевидный 100/200 из сейва Reforged станет 90/180.</li>
+  <li><b>Ремонт</b> идёт по очкам прочности: с Hardened полностью разбитый щит чинить в 3,75 раза дороже. Зато за бой щит теряет в 1,5 раза меньшую долю прочности.</li>
+ </ul>
+</div>
+
+<div class="sec"><div class="st">Износ от обычных ударов</div>
+ <p class="si">Блок или скользящий удар в оригинале снимал ровно 1 прочности, чем бы ни били. Теперь износ зависит от самого удара — его урона, оружия и материала щита.</p>
+ <div class="grid2">
+  <div class="card"><h3>Металл</h3><p class="pt">Урон удара по броне × 0,3; у стрел, болтов, камней и метательного оружия ещё × 0,5 — они соскальзывают с металла. Доля от урона удара (с типичным уроном оружия по броне):</p>
+   <div class="chips"><span class="chip">топор 0,39</span><span class="chip">тесак 0,3</span><span class="chip">метат. топор 0,17</span><span class="chip">двуручный меч 0,26</span><span class="chip">булава 0,33</span><span class="chip">цеп 0,3</span><span class="chip">молот 0,6</span><span class="chip">меч 0,22</span><span class="chip">древковое 0,33</span><span class="chip">копьё 0,3</span><span class="chip">дротик 0,11</span><span class="chip">болт, пуля 0,14</span><span class="chip">камень 0,07</span><span class="chip">кинжал 0,18</span><span class="chip">стрела 0,09</span><span class="chip">звери: тупой 0,3</span><span class="chip">когти 0,22</span></div></div>
+  <div class="card"><h3>Дерево</h3><p class="pt">Урон удара × доля по типу оружия:</p>
+   <div class="chips"><span class="chip">топор 1,0</span><span class="chip">тесак 0,8</span><span class="chip">метат. топор 0,8</span><span class="chip">двуручный меч 0,6</span><span class="chip">булава 0,6</span><span class="chip">цеп 0,6</span><span class="chip">молот 0,45</span><span class="chip">меч 0,5</span><span class="chip">древковое 0,5</span><span class="chip">копьё 0,4</span><span class="chip">дротик 0,4</span><span class="chip">болт, пуля 0,35</span><span class="chip">камень 0,3</span><span class="chip">кинжал 0,25</span><span class="chip">стрела 0,2</span><span class="chip">звери: тупой 0,6</span><span class="chip">когти 0,5</span></div></div>
+  <div class="card"><h3>Окованное дерево</h3><p class="pt">Среднее из дерева и металла. Доля от урона удара:</p>
+   <div class="chips"><span class="chip">топор 0,7</span><span class="chip">тесак 0,55</span><span class="chip">метат. топор 0,48</span><span class="chip">двуручный меч 0,43</span><span class="chip">булава 0,46</span><span class="chip">цеп 0,45</span><span class="chip">молот 0,53</span><span class="chip">меч 0,36</span><span class="chip">древковое 0,42</span><span class="chip">копьё 0,35</span><span class="chip">дротик 0,26</span><span class="chip">болт, пуля 0,24</span><span class="chip">камень 0,19</span><span class="chip">кинжал 0,21</span><span class="chip">стрела 0,15</span><span class="chip">звери: тупой 0,45</span><span class="chip">когти 0,36</span></div></div>
+ </div>
+ <p class="pt" style="margin-top:10px">Затем доля умножается на нормировку материала (дерево 0,096, окованное 0,129, металл 0,196) — так, чтобы на обычной смеси врагов средний удар снимал <b>2,5</b> прочности, ровно как 2,5 × оригинальная единица. Урон берётся из того же броска, что и в игре: урон оружия × все множители бойца (сила, перки, «Громила»). Оружие нескольких типов считается по удару: у меча-копья рубящий — как меч, колющий — как копьё; длинный топор — как топор, полимолот — как молот. Дробная часть округляется случайно и точно в среднем (2,6 → 3 в 60% ударов); выпавший 0 — «щит не поцарапан».</p>
+ <p class="si" style="margin-top:14px">Износ за типичный удар (медиана ванильного оружия своего класса):</p>
+ <div class="tablewrap"><table>
+  <tr><th>Чем бьют (урон, по броне)</th><th>Доля дерева</th><th>Дерево</th><th>Окованное</th><th>Металл</th><th>Доля в смеси</th></tr>
+  <tr><td>Топор (50, ×1,3)</td><td>1,0</td><td>4,8</td><td>4,5</td><td>3,8</td><td>14%</td></tr>
+  <tr><td>Тесак (55, ×1)</td><td>0,8</td><td>4,2</td><td>3,9</td><td>3,2</td><td>6%</td></tr>
+  <tr><td>Двуручный меч (70, ×0,85)</td><td>0,6</td><td>4,0</td><td>3,9</td><td>3,5</td><td>4%</td></tr>
+  <tr><td>Булава (45, ×1,1)</td><td>0,6</td><td>2,6</td><td>2,7</td><td>2,9</td><td>7%</td></tr>
+  <tr><td>Молот (50, ×2)</td><td>0,45</td><td>2,2</td><td>3,4</td><td>5,9</td><td>4%</td></tr>
+  <tr><td>Цеп (45, ×1)</td><td>0,6</td><td>2,6</td><td>2,6</td><td>2,6</td><td>3%</td></tr>
+  <tr><td>Одноручный меч (42, ×0,75)</td><td>0,5</td><td>2,0</td><td>2,0</td><td>1,9</td><td>16%</td></tr>
+  <tr><td>Древковое (65, ×1,1)</td><td>0,5</td><td>3,1</td><td>3,5</td><td>4,2</td><td>3%</td></tr>
+  <tr><td>Копьё (38, ×1)</td><td>0,4</td><td>1,5</td><td>1,7</td><td>2,2</td><td>10%</td></tr>
+  <tr><td>Кинжал (25, ×0,6)</td><td>0,25</td><td>0,6</td><td>0,7</td><td>0,9</td><td>3%</td></tr>
+  <tr><td>Стрела (49, ×0,6)</td><td>0,2</td><td>0,9</td><td>0,9</td><td>0,9</td><td>12%</td></tr>
+  <tr><td>Болт, пуля (55, ×0,9)</td><td>0,35</td><td>1,8</td><td>1,7</td><td>1,5</td><td>6%</td></tr>
+  <tr><td>Метательный топор (30, ×1,1)</td><td>0,8</td><td>2,3</td><td>1,9</td><td>1,0</td><td>3%</td></tr>
+  <tr><td>Тупые удары зверей (60, ×1)</td><td>0,6</td><td>3,5</td><td>3,5</td><td>3,5</td><td>4%</td></tr>
+  <tr><td>Когти, клыки (35, ×0,75)</td><td>0,5</td><td>1,7</td><td>1,6</td><td>1,5</td><td>5%</td></tr>
+  <tr><td><b>Среднее по смеси</b></td><td></td><td><b>2,5</b></td><td><b>2,5</b></td><td><b>2,5</b></td><td></td></tr>
+ </table></div>
+ <p class="si" style="margin-top:14px">Сколько обычных ударов выдержит щит (средний урон оружия, без перков на урон; в скобках — сколько было в оригинале при любом оружии):</p>
+ <div class="tablewrap"><table class="blows">
+  <tr><th>Щит (было)</th><th>Боевая секира</th><th>Боевой топор</th><th>Военный тесак</th><th>Двуручный молот</th><th>Крылатая булава</th><th>Меч</th><th>Двуручный меч</th><th>Боевое копьё</th><th>Боевой лук</th><th>Тяжёлый арбалет</th></tr>
+  <tr><td>Орочий тяжёлый (72)</td><td>34</td><td>78</td><td>102</td><td>31</td><td>93</td><td>135</td><td>50</td><td>122</td><td>255</td><td>204</td></tr>
+  <tr><td>Металлический круглый (60)</td><td>28</td><td>65</td><td>85</td><td>26</td><td>77</td><td>113</td><td>41</td><td>102</td><td>213</td><td>170</td></tr>
+  <tr><td>Радамант 01, 03, 06 (70)</td><td>33</td><td>76</td><td>99</td><td>30</td><td>90</td><td>131</td><td>48</td><td>119</td><td>248</td><td>198</td></tr>
+  <tr><td>Каплевидный (48)</td><td>21</td><td>45</td><td>52</td><td>35</td><td>67</td><td>89</td><td>34</td><td>106</td><td>160</td><td>101</td></tr>
+  <tr><td>Хитер (32)</td><td>14</td><td>30</td><td>35</td><td>24</td><td>44</td><td>59</td><td>22</td><td>71</td><td>107</td><td>67</td></tr>
+  <tr><td>Деревянный (24)</td><td>10</td><td>21</td><td>23</td><td>28</td><td>35</td><td>44</td><td>17</td><td>63</td><td>78</td><td>45</td></tr>
+  <tr><td>Древний башенный (24)</td><td>11</td><td>22</td><td>26</td><td>18</td><td>33</td><td>44</td><td>17</td><td>53</td><td>80</td><td>50</td></tr>
+  <tr><td>Баклер (16)</td><td>8</td><td>17</td><td>23</td><td>7</td><td>21</td><td>30</td><td>11</td><td>27</td><td>57</td><td>45</td></tr>
+ </table></div>
+ <p class="pt" style="margin-top:8px">Металлические щиты держат рубящие удары, но мнутся под молотом; деревянные рубят топоры, а стрелы и копья их почти не берут. Сильный боец изнашивает щит быстрее пропорционально своему урону. Числа средние: из-за случайного округления и разброса урона щит может сломаться на несколько ударов раньше или позже.</p>
+</div>
+
+<div class="sec"><div class="st">Навыки ломания щитов</div>
+ <p class="si">Весь прямой урон по щиту ×2,5 при прочности ×3,75: Split Shield и другие навыки, бьющие уроном оружия по щиту, бросок копья, Shatter в Hardened, множители Dismantle (×2), Rattle и Hybridization. Каждый щит держит в 1,5 раза больше таких ударов, чем у необученного бойца в оригинале, и чуть меньше, чем у бойца с прежним «Экспертом» (×2).</p>
+ <div class="grid2 two">
+  <div class="tablewrap"><table style="min-width:0">
+   <tr><th>Оружие</th><th>Урон по щиту: было</th><th>Стало</th></tr>
+   <tr><td>Man Splitter</td><td>42</td><td>105</td></tr>
+   <tr><td>Greataxe, Heavy Rusty Axe</td><td>36</td><td>90</td></tr>
+   <tr><td>Executioner's Sword (Hardened)</td><td>32</td><td>80</td></tr>
+   <tr><td>Battle Axe, топоры драугров (Hardened)</td><td>16–32</td><td>40–80</td></tr>
+   <tr><td>Woodcutter's Axe</td><td>30</td><td>75</td></tr>
+   <tr><td>Throwing Spear</td><td>26</td><td>65</td></tr>
+   <tr><td>Two-Handed Hammer, Flanged Mace, Skull Hammer</td><td>26</td><td>65</td></tr>
+   <tr><td>Bardiche, Longaxe, Pollaxe, Rusty Warblade</td><td>24</td><td>60</td></tr>
+   <tr><td>Two-Handed Mace, Spiked Mace, Mallet, Head Splitter</td><td>20</td><td>50</td></tr>
+   <tr><td>Fighting Axe, Crypt Cleaver, Two-Handed Scimitar</td><td>16</td><td>40</td></tr>
+   <tr><td>Axehammer</td><td>14</td><td>35</td></tr>
+   <tr><td>Handaxe, Crude Axe</td><td>12</td><td>30</td></tr>
+   <tr><td>Hatchet</td><td>8</td><td>20</td></tr>
+  </table></div>
+  <div class="tablewrap"><table style="min-width:0">
+   <tr><th>Чтобы расколоть целый щит</th><th>Ориг., без перка</th><th>Ориг., с перком</th><th>С модом</th></tr>
+   <tr><td>Woodcutter's Axe по хитеру</td><td>2</td><td>3</td><td>2</td></tr>
+   <tr><td>Greataxe по каплевидному</td><td>2</td><td>3</td><td>2</td></tr>
+   <tr><td>Man Splitter по металлическому круглому</td><td>2</td><td>3</td><td>3</td></tr>
+   <tr><td>Fighting Axe по хитеру</td><td>2</td><td>4</td><td>3</td></tr>
+   <tr><td>Throwing Spear по орочьему тяжёлому</td><td>3</td><td>6</td><td>5</td></tr>
+   <tr><td>Hatchet по деревянному</td><td>3</td><td>6</td><td>5</td></tr>
+  </table>
+  <p class="pt" style="margin-top:8px">При крупных ударах число иногда не меняется (1,5 удара округляются до двух), но после первого удара щиту остаётся больше прочности, и обычные удары доломать его труднее.</p></div>
+ </div>
+</div>
+
+<div class="sec"><div class="st">Rebuke щитовика</div>
+ <p class="si">Без щита Rebuke работает на любой промах, как в игре. У бойца со щитом он отвечает только на часть промахов, а шанс поднят так, чтобы срабатываний на атаку было столько же, сколько раньше.</p>
+ <div class="grid2 two">
+  <div class="card"><h3>«От щита» (по умолчанию)</h3>
+   <p class="pt">Rebuke отвечает только на удар, принятый на щит: отбил щитом — враг открылся. Шанс при ударе в щит = базовый × (все промахи / промахи в щит), не больше 100%. Цеп, обходящий щит, Rebuke не вызывает.</p>
+   <div class="tablewrap"><table style="min-width:0">
+    <tr><th>Шанс попасть</th><th>Полоса щита</th><th>Шанс</th><th>Было</th><th>Стало</th></tr>
+    <tr><td>20%</td><td>20</td><td>90%</td><td>36,0%</td><td>36,0%</td></tr>
+    <tr><td>25%</td><td>25</td><td>68%</td><td>33,8%</td><td>34,0%</td></tr>
+    <tr><td>45%</td><td>20</td><td>62%</td><td>24,8%</td><td>24,8%</td></tr>
+    <tr><td>10%, поднят</td><td>40</td><td>51%</td><td>40,5%</td><td>40,8%</td></tr>
+    <tr><td>30%</td><td>15</td><td>100%</td><td>31,5%</td><td>30,0%</td></tr>
+    <tr><td>40%, баклер</td><td>10</td><td>100%</td><td>27,0%</td><td>20,0%</td></tr>
+   </table></div></div>
+  <div class="card"><h3>«От уклонения»</h3>
+   <p class="pt">Rebuke отвечает только на чистое уклонение — удар прошёл мимо и бойца, и щита. Шанс = базовый × (все промахи / чистые уклонения), не больше 100%. Цеп вызывает Rebuke при любом промахе.</p>
+   <div class="tablewrap"><table style="min-width:0">
+    <tr><th>Шанс попасть</th><th>Чистые уклонения</th><th>Шанс</th><th>Было</th><th>Стало</th></tr>
+    <tr><td>20%</td><td>60%</td><td>60%</td><td>36,0%</td><td>36,0%</td></tr>
+    <tr><td>25%</td><td>50%</td><td>68%</td><td>33,8%</td><td>33,8%</td></tr>
+    <tr><td>45%</td><td>35%</td><td>71%</td><td>24,8%</td><td>24,8%</td></tr>
+    <tr><td>10%, поднят</td><td>50%</td><td>81%</td><td>40,5%</td><td>40,5%</td></tr>
+    <tr><td>30%</td><td>55%</td><td>57%</td><td>31,5%</td><td>31,5%</td></tr>
+    <tr><td>40%, баклер</td><td>50%</td><td>54%</td><td>27,0%</td><td>27,0%</td></tr>
+   </table></div></div>
+ </div>
+ <p class="pt" style="margin-top:8px">Базовый шанс в таблицах 45%. В версии «от щита» маленький щит иногда упирается в потолок 100%, и Rebuke срабатывает чуть реже.</p>
+</div>
+
+<div class="sec"><div class="st">Травмы</div>
+ <p class="si">В оригинале травма режет всю защиту бойца вместе со щитом. У щитовика в моде травма бьёт по той части, которая пострадала. Сила травмы измеряется в игре, поэтому изменённые значения Hardened и Hackflow учитываются сами.</p>
+ <div class="tablewrap"><table>
+  <tr><th>Травма</th><th>Тип</th><th>Сила (ваниль / Hardened / Hackflow)</th><th>Что режет в моде</th></tr>
+  <tr><td>Трещина локтя</td><td>временная</td><td>ближняя ×0,75</td><td>блок щита (ближний)</td></tr>
+  <tr><td>Сломанный локтевой сустав</td><td>постоянная</td><td>ближняя ×0,7 / — / ×0,85</td><td>блок щита (ближний)</td></tr>
+  <tr><td>Порез мышц ноги</td><td>временная</td><td>ближняя ×0,6 / ×0,7 / —</td><td>уклонение (ближнее)</td></tr>
+  <tr><td>Проколотые мышцы ноги</td><td>временная</td><td>ближняя ×0,7</td><td>уклонение (ближнее)</td></tr>
+  <tr><td>Сломанное колено</td><td>постоянная</td><td>обе ×0,6 / — / ×0,8</td><td>уклонение (обе)</td></tr>
+  <tr><td>Ожог лица, глубокий порез лица</td><td>временная</td><td>обе ×0,75</td><td>уклонение (обе)</td></tr>
+  <tr><td>Трещина черепа</td><td>временная</td><td>обе ×0,5 / ×0,7 / —</td><td>уклонение и блок, как в игре</td></tr>
+  <tr><td>Тяжёлое сотрясение</td><td>временная</td><td>обе ×0,5</td><td>уклонение и блок, как в игре</td></tr>
+  <tr><td>Болезнь</td><td>временная</td><td>обе ×0,75</td><td>уклонение и блок, как в игре</td></tr>
+ </table></div>
+ <p class="pt" style="margin-top:8px">Травма руки бьёт только по щиту: без щита она защиту не режет. Травмы, которые защиту не трогают (сломанная рука, раздробленная кисть, вывих плеча), мод не меняет. Потерянный палец (Hackflow): щит иногда выпадает — ударов в щит столько же, сколько в оригинале.</p>
+ <p class="si" style="margin-top:14px">Пример: своя защита 20, хитер (+20), враг 75. Здоровый: попадание 35% (мимо уклонения 55%, блок 36%).</p>
+ <div class="tablewrap"><table>
+  <tr><th>Травма</th><th>Защита: оригинал → мод</th><th>Попадание: оригинал → мод</th><th>В моде: мимо уклонения / блок</th></tr>
+  <tr><td>Трещина локтя (×0,75)</td><td>30 → 35</td><td>45% → 40%</td><td>55% / 27%</td></tr>
+  <tr><td>Сломанный локоть, ваниль (×0,7)</td><td>28 → 34</td><td>47% → 41%</td><td>55% / 25%</td></tr>
+  <tr><td>Сломанный локоть, Hackflow (×0,85)</td><td>34 → 37</td><td>41% → 38%</td><td>55% / 31%</td></tr>
+  <tr><td>Порез мышц ноги, ваниль (×0,6)</td><td>24 → 32</td><td>51% → 43%</td><td>63% / 32%</td></tr>
+  <tr><td>Порез мышц ноги, Hardened (×0,7)</td><td>28 → 34</td><td>47% → 41%</td><td>61% / 33%</td></tr>
+  <tr><td>Сломанное колено, Hackflow (×0,8)</td><td>32 → 36</td><td>43% → 39%</td><td>59% / 34%</td></tr>
+  <tr><td>Сотрясение, ваниль (×0,5)</td><td>20 → 20</td><td>55% → 55%</td><td>65% / 15%</td></tr>
+  <tr><td>Ожог или порез лица (×0,75)</td><td>30 → 35</td><td>45% → 40%</td><td>60% / 33%</td></tr>
+ </table></div>
+ <p class="pt" style="margin-top:8px">Это сознательное отличие: травмы руки, ног и лица у щитовика слабее, потому что бьют по одной части защиты.</p>
+</div>
+
+<div class="sec"><div class="st">«Эксперт по щитам»</div>
+ <p class="si">Одно правило и с Hardened, и с одним Reforged. Монстры, которых игра сама делает специалистами по щитам, считаются обученными.</p>
+ <div class="tablewrap"><table>
+  <tr><th>Что давал перк</th><th>Hardened</th><th>Reforged без Hardened</th><th>С модом</th></tr>
+  <tr><td>Вдвое меньше урона щиту</td><td>да</td><td>да</td><td>нет: все щиты прочнее в 1,5 раза</td></tr>
+  <tr><td>+25% к защите щита</td><td>нет</td><td>да</td><td>нет</td></tr>
+  <tr><td>Промахи не добавляют усталости</td><td>нет</td><td>да</td><td>нет</td></tr>
+  <tr><td>Cover Ally</td><td>да</td><td>да</td><td>да</td></tr>
+  <tr><td>Враги без преимущества досягаемости</td><td>да</td><td>—</td><td>да (с Hardened)</td></tr>
+  <tr><td><b>+25% к блоку щита (блок как в оригинале)</b></td><td>—</td><td>—</td><td><b>да</b></td></tr>
+ </table></div>
+ <div class="note"><b>Прикрыть союзника (Hardened).</b> Прикрывающий отдаёт защиту щита союзнику. Пока он прикрывает, его щит не блокирует, а его защита — собственная, как в Hardened. Союзник получает защиту щита.</div>
+</div>
+
+<div class="sec"><div class="st">Что видно в игре</div>
+ <div class="grid2 two">
+  <div class="card"><h3>Подсказка атаки</h3><ul class="dots">
+   <li>«Попадание мимо уклонения: 40%» и «Щит блокирует 50% из них (итого 20%)».</li>
+   <li>«Не обучен владеть щитом», «Не может закрыться щитом», «Дополнительный блок +5%».</li></ul></div>
+  <div class="card"><h3>Журнал боя</h3><ul class="dots">
+   <li>Оба броска: «попадает (Шанс: 40, Бросок: 31)», «принимает удар на щит (Шанс: 50, Бросок: 22)».</li>
+   <li>Реальный износ: «бьёт в щит X: 3 ед. прочности (117/120)» или «щит не поцарапан».</li></ul></div>
+  <div class="card"><h3>Подсказка щита</h3><ul class="dots">
+   <li>На месте «Защита +X», с теми же значками, — «Блок в ближнем бою N%» и «Блок в дальнем бою N%».</li>
+   <li>Все цифры — фактический блок этого бойца, с учётом перка. Блок поднятого щита — только у щитов, которые можно поднять (в Hardened у хитеров, гоблинских щитов, щита шрата и баклера этой строки нет).</li>
+   <li>Материал щита; при наведении на него — износ в % от урона удара для каждого типа оружия.</li></ul></div>
+  <div class="card"><h3>Настройки (MSU)</h3><ul class="dots">
+   <li>Язык: English / Русский.</li>
+   <li>Строки броска блока в журнале — вкл/выкл.</li></ul></div>
+ </div>
+</div>
+
+<div class="sec"><div class="st">Совместимость</div>
+ <div class="grid2 two">
+  <div class="card"><h3>Требования</h3><ul class="dots">
+   <li>MSU и Modular Vanilla (их приносит Reforged).</li>
+   <li>Работает одинаково с Hardened и с Reforged без Hardened.</li>
+   <li>Отдельный мод: убрали — в игре всё как было.</li></ul></div>
+  <div class="card"><h3>Чёрная Пирамида</h3><ul class="dots">
+   <li>Совместим со всеми модами Пирамиды, включая щиты Радаманта (шипы, бонус к Rebuke): удар в щит для них остаётся ударом в щит.</li></ul></div>
+  <div class="card"><h3>Warhorse RF</h3><ul class="dots">
+   <li>Верхом щит блокирует только удары по всаднику; удар, ушедший в коня, встречает лишь защиту коня.</li>
+   <li>Щит можно поднять («Стена щитов»), остальные умения щита верхом недоступны.</li>
+   <li>Перки, которые мод коней отключает верхом (Rebuke со щитом, Фаланга, Страж), остаются отключены.</li></ul></div>
+  <div class="card"><h3>Противники и чужие перки</h3><ul class="dots">
+   <li>Противники выбирают цели и решают, отходить ли, с учётом защиты щита, как без мода: щитовик для них не «лёгкая цель», сети и очарование они применяют как раньше.</li>
+   <li>Anticipation (Hardened): первые две атаки за бой наносят меньше урона — на 1% за каждое очко защиты от стрельбы и ещё 10% за каждую клетку между бойцом и врагом. Защита щита входит в это число, как без мода: с каплевидным щитом (+25) это те же −25% урона.</li></ul></div>
+ </div>
+ <p class="pt" style="margin-top:10px">Защита от щита считается один раз при пересчёте характеристик бойца, а не в каждом расчёте шанса, поэтому ходы противников не замедляются (у всадников — на каждый удар). Мод встраивается в сам бросок атаки: чужой мод, который переписывает атаку целиком, может с ним конфликтовать.</p>
+</div>
+
+<div class="sec"><div class="st">Ограничения</div>
+ <ul class="dots">
+  <li>Ремонт идёт по очкам прочности, поэтому с Hardened щит обходится дороже в ремонте.</li>
+  <li>В версии «Rebuke от щита» маленький щит иногда упирается в 100%, и Rebuke срабатывает немного реже.</li>
+  <li>В журнале на одну строку больше на каждую атаку по щитовику; отключается в настройках.</li>
+ </ul>
+</div>
+
+<div class="foot">Black Pyramid · BP Realistic Shield · «Щит — не прибавка к уклонению, а отдельный рубеж обороны»</div>
+
+</div></body></html>
