@@ -97,12 +97,12 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
  <div class="orn">Black Pyramid — Realistic Shield</div>
  <h1>BP Realistic Shield</h1>
  <p class="subtitle">Evasion and shield block: two rolls instead of one</p>
- <div class="req">Version 0.8.5 · Requires <a href="https://www.nexusmods.com/battlebrothers/mods/765" target="_blank">Reforged</a> · Hardened optional</div>
+ <div class="req">Version 0.9.0 · Requires <a href="https://www.nexusmods.com/battlebrothers/mods/765" target="_blank">Reforged</a> · Hardened optional</div>
 </div>
 
 <div class="legend">
  <p><b>How does a shield bearer's defense work in vanilla?</b> The shield's defense is simply added to the fighter's own defense, and a single roll against the total decides everything. If the roll falls just short of a hit (by less than twice the shield's defense), the blow lands on the shield and takes 1 durability. The player sees one word, "miss", and cannot tell whether the fighter dodged or the shield took the blow, how much of the work the shield does, or why an arrow wears it down exactly as much as a greataxe.</p>
- <p><b>What is this mod for?</b> With the mod, the shield is a separate line of defense. First comes a roll against <b>evasion</b> (the fighter's own defense); then, if the fighter failed to evade and the blow got through, a roll against the <b>shield block</b>. Both rolls are shown in the attack tooltip and in the combat log. For a fighter with the Shield Expert perk, the chances to hit, to hit the shield and to miss are <b>exactly the same as in the game without the mod</b>. Balance changes as follows: untrained shield bearers are weaker, shields are sturdier, and wear depends on the weapon striking the shield and on the shield's material.</p>
+ <p><b>What is this mod for?</b> With the mod, the shield is a separate line of defense. First comes a roll against <b>evasion</b> (the fighter's own defense); then, if the fighter failed to evade and the blow got through, a roll against the <b>shield block</b>. Both rolls are shown in the attack tooltip and in the combat log. For a fighter with the Shield Expert perk, the chances to hit, to hit the shield and to miss are <b>exactly the same as in the game without the mod</b>. Balance changes as follows: untrained shield bearers are weaker, and wear depends on the weapon striking the shield and on the shield's material.</p>
 </div>
 
 <div class="sec"><div class="st">What the mod does</div>
@@ -125,8 +125,8 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
    <li>Legs and face: only evasion.</li>
    <li>Head and whole body: both, as in the vanilla game.</li></ul></div>
   <div class="card"><h3>Durability and wear</h3><ul class="dots">
-   <li>A shield takes 1.5 times as many normal blows as in the original game, while shield-breaking skills split it in the same number of blows.</li>
-   <li>Wear depends on the blow's strength, the weapon and the shield's material: an axe splits wood, a hammer dents metal, an arrow barely scratches.</li></ul></div>
+   <li>Shield durability is as in the original game. Wear depends on the blow's strength, the weapon and the shield's material: an axe splits wood, a hammer dents metal, an arrow barely scratches.</li>
+   <li>A shield-breaking skill is the same blow, always on the shield and 4 times as strong: a fresh fighter breaks shields as in the original game.</li></ul></div>
  </div>
 </div>
 
@@ -208,39 +208,39 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
 </div>
 
 <div class="sec"><div class="st">Shield durability</div>
- <p class="si">Every shield's durability is vanilla ×3.75, both with Hardened and with Reforged without Hardened. A normal blow wears a shield by 2.5 on average, so a shield takes 1.5 times as many of them as in the original game. Shield-breaking skills deal damage grown as much as the durability (×3.75), so a shield splits in exactly as many blows as in the original game.</p>
+ <p class="si">Shield durability is as in the original game and in Hardened. With Reforged alone the mod restores the vanilla values: Reforged raises durability 2–5 times and breaks the vanilla proportions.</p>
  <div class="tablewrap"><table>
-  <tr><th>Shield</th><th>Material</th><th>Vanilla / Hardened</th><th>With the mod</th><th>Reforged without the mod</th></tr>
-  <tr><td>Heavy Orc Shield</td><td>metal</td><td>72</td><td><b>270</b></td><td>300</td></tr>
-  <tr><td>Lindwurm Shield (crafted)</td><td>metal</td><td>64</td><td><b>240</b></td><td>200</td></tr>
-  <tr><td>Metal Round Shield</td><td>metal</td><td>60</td><td><b>225</b></td><td>300</td></tr>
-  <tr><td>Kraken Shield (crafted)</td><td>reinforced wood</td><td>50</td><td><b>188</b></td><td>220</td></tr>
-  <tr><td>Kite Shield</td><td>reinforced wood</td><td>48</td><td><b>180</b></td><td>200</td></tr>
-  <tr><td>Worn Kite Shield</td><td>reinforced wood</td><td>40</td><td><b>150</b></td><td>80</td></tr>
-  <tr><td>Schrat Shield (crafted)</td><td>wood</td><td>40</td><td><b>150</b></td><td>150</td></tr>
-  <tr><td>Heater Shield</td><td>reinforced wood</td><td>32</td><td><b>120</b></td><td>150</td></tr>
-  <tr><td>Wooden Shield</td><td>wood</td><td>24</td><td><b>90</b></td><td>100</td></tr>
-  <tr><td>Worn Heater Shield</td><td>reinforced wood</td><td>24</td><td><b>90</b></td><td>48</td></tr>
-  <tr><td>Ancient Tower Shield</td><td>reinforced wood</td><td>24</td><td><b>90</b></td><td>48</td></tr>
-  <tr><td>Coffin Shield</td><td>wood</td><td>20</td><td><b>75</b></td><td>40</td></tr>
-  <tr><td>Southern Light Shield</td><td>wood</td><td>18</td><td><b>68</b></td><td>40</td></tr>
-  <tr><td>Buckler</td><td>metal</td><td>16</td><td><b>60</b></td><td>30</td></tr>
-  <tr><td>Light Orc Shield</td><td>wood</td><td>16</td><td><b>60</b></td><td>80</td></tr>
-  <tr><td>Heavy Goblin Shield</td><td>wood</td><td>16</td><td><b>60</b></td><td>40</td></tr>
-  <tr><td>Ancient Auxiliary Shield</td><td>wood</td><td>16</td><td><b>60</b></td><td>32</td></tr>
-  <tr><td>Old Wooden Shield</td><td>wood</td><td>16</td><td><b>60</b></td><td>40</td></tr>
-  <tr><td>Light Goblin Shield</td><td>wood</td><td>12</td><td><b>45</b></td><td>24</td></tr>
-  <tr><td>Radamant 05</td><td>metal</td><td>84</td><td><b>315</b></td><td>—</td></tr>
-  <tr><td>Radamant 01, 03, 06</td><td>metal</td><td>70</td><td><b>263</b></td><td>—</td></tr>
-  <tr><td>Radamant 08</td><td>metal</td><td>66</td><td><b>248</b></td><td>—</td></tr>
-  <tr><td>Radamant 04</td><td>metal</td><td>62</td><td><b>233</b></td><td>—</td></tr>
-  <tr><td>Radamant 02, 07</td><td>metal</td><td>47</td><td><b>176</b></td><td>—</td></tr>
+  <tr><th>Shield</th><th>Material</th><th>Durability (vanilla, Hardened, mod)</th><th>Reforged without the mod</th></tr>
+  <tr><td>Heavy Orc Shield</td><td>metal</td><td><b>72</b></td><td>300</td></tr>
+  <tr><td>Lindwurm Shield (crafted)</td><td>metal</td><td><b>64</b></td><td>200</td></tr>
+  <tr><td>Metal Round Shield</td><td>metal</td><td><b>60</b></td><td>300</td></tr>
+  <tr><td>Kraken Shield (crafted)</td><td>reinforced wood</td><td><b>50</b></td><td>220</td></tr>
+  <tr><td>Kite Shield</td><td>reinforced wood</td><td><b>48</b></td><td>200</td></tr>
+  <tr><td>Worn Kite Shield</td><td>reinforced wood</td><td><b>40</b></td><td>80</td></tr>
+  <tr><td>Schrat Shield (crafted)</td><td>wood</td><td><b>40</b></td><td>150</td></tr>
+  <tr><td>Heater Shield</td><td>reinforced wood</td><td><b>32</b></td><td>150</td></tr>
+  <tr><td>Wooden Shield</td><td>wood</td><td><b>24</b></td><td>100</td></tr>
+  <tr><td>Worn Heater Shield</td><td>reinforced wood</td><td><b>24</b></td><td>48</td></tr>
+  <tr><td>Ancient Tower Shield</td><td>reinforced wood</td><td><b>24</b></td><td>48</td></tr>
+  <tr><td>Coffin Shield</td><td>wood</td><td><b>20</b></td><td>40</td></tr>
+  <tr><td>Southern Light Shield</td><td>wood</td><td><b>18</b></td><td>40</td></tr>
+  <tr><td>Buckler</td><td>metal</td><td><b>16</b></td><td>30</td></tr>
+  <tr><td>Light Orc Shield</td><td>wood</td><td><b>16</b></td><td>80</td></tr>
+  <tr><td>Heavy Goblin Shield</td><td>wood</td><td><b>16</b></td><td>40</td></tr>
+  <tr><td>Ancient Auxiliary Shield</td><td>wood</td><td><b>16</b></td><td>32</td></tr>
+  <tr><td>Old Wooden Shield</td><td>wood</td><td><b>16</b></td><td>40</td></tr>
+  <tr><td>Light Goblin Shield</td><td>wood</td><td><b>12</b></td><td>24</td></tr>
+  <tr><td>Radamant 05</td><td>metal</td><td><b>84</b></td><td>—</td></tr>
+  <tr><td>Radamant 01, 03, 06</td><td>metal</td><td><b>70</b></td><td>—</td></tr>
+  <tr><td>Radamant 08</td><td>metal</td><td><b>66</b></td><td>—</td></tr>
+  <tr><td>Radamant 04</td><td>metal</td><td><b>62</b></td><td>—</td></tr>
+  <tr><td>Radamant 02, 07</td><td>metal</td><td><b>47</b></td><td>—</td></tr>
  </table></div>
  <ul class="dots" style="margin-top:10px">
-  <li>A single multiplier keeps the vanilla proportions. Reforged breaks them (×2…×5): its Heavy Orc Shield equals the Metal Round one, and the Lindwurm Shield is weaker than it.</li>
-  <li><b>Named shields</b> keep their durability roll on top of the base shield's new durability.</li>
-  <li><b>Old saves:</b> the damaged share is kept. A Kite Shield at 100/200 from a Reforged save becomes 90/180.</li>
-  <li><b>Repair</b> goes by durability points: with Hardened a fully broken shield costs 3.75 times more to repair. In return, a shield loses a 1.5 times smaller share of its durability per battle.</li>
+  <li>The vanilla proportions are kept. Reforged breaks them: its Heavy Orc Shield equals the Metal Round one, and the Lindwurm Shield is weaker than it.</li>
+  <li><b>Named shields</b> keep their durability roll.</li>
+  <li><b>Old saves:</b> the damaged share is kept. A Kite Shield at 100/200 from a Reforged save, or at 90/180 from a save of an earlier version of the mod, becomes 24/48.</li>
+  <li><b>Repair</b> is as in the original game.</li>
  </ul>
 </div>
 
@@ -254,74 +254,82 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
   <div class="card"><h3>Reinforced wood</h3><p class="pt">The mean of wood and metal. Share of the blow's damage:</p>
    <div class="chips"><span class="chip">axe 0.7</span><span class="chip">cleaver 0.55</span><span class="chip">throwing axe 0.48</span><span class="chip">two-handed sword 0.43</span><span class="chip">mace 0.46</span><span class="chip">flail 0.45</span><span class="chip">hammer 0.53</span><span class="chip">sword 0.36</span><span class="chip">polearm 0.42</span><span class="chip">spear 0.35</span><span class="chip">javelin 0.26</span><span class="chip">bolt, bullet 0.24</span><span class="chip">stone 0.19</span><span class="chip">dagger 0.21</span><span class="chip">arrow 0.15</span><span class="chip">beasts: blunt 0.45</span><span class="chip">claws 0.36</span></div></div>
  </div>
- <p class="pt" style="margin-top:10px">The share is then multiplied by the material's normalizer (wood 0.096, reinforced 0.129, metal 0.196), so that over a usual mix of enemies an average blow takes <b>2.5</b> durability, exactly 2.5 × the original single point. The damage comes from the same roll as in the game: weapon damage × all of the fighter's multipliers (strength, perks, Brute). A weapon of several types counts by the blow: a sword-lance's cut as a sword, its thrust as a spear; a longaxe as an axe, a polehammer as a hammer. The fraction is rounded at random and exactly on average (2.6 → 3 in 60% of blows); a rolled 0 means "no mark on the shield".</p>
+ <p class="pt" style="margin-top:10px">The share is then multiplied by the material's normalizer (wood 0.102, reinforced 0.137, metal 0.208). Over a usual mix of enemies an average blow takes about <b>2.7</b> durability against the original single point: heavy weapons wear a shield down much faster than in the original game, while arrows and daggers do so about as fast or slower. The reference point is the Man Splitter: its weakest blow takes 9 durability from a Heavy Orc Shield, which withstands 8 such blows. Shield Expert halves the wear. The damage comes from the same roll as in the game: weapon damage × all of the fighter's multipliers (strength, perks, Brute). A weapon of several types counts by the blow: a sword-lance's cut as a sword, its thrust as a spear; a longaxe as an axe, a polehammer as a hammer. The fraction is rounded at random and exactly on average (2.6 → 3 in 60% of blows); a rolled 0 means "no mark on the shield".</p>
  <p class="si" style="margin-top:14px">Wear per typical blow (median vanilla weapon of its class):</p>
  <div class="tablewrap"><table>
   <tr><th>Struck by (damage, vs armor)</th><th>Wood share</th><th>Wood</th><th>Reinforced</th><th>Metal</th><th>Share of mix</th></tr>
-  <tr><td>Axe (50, ×1.3)</td><td>1.0</td><td>4.8</td><td>4.5</td><td>3.8</td><td>14%</td></tr>
-  <tr><td>Cleaver (55, ×1)</td><td>0.8</td><td>4.2</td><td>3.9</td><td>3.2</td><td>6%</td></tr>
-  <tr><td>Two-handed sword (70, ×0.85)</td><td>0.6</td><td>4.0</td><td>3.9</td><td>3.5</td><td>4%</td></tr>
-  <tr><td>Mace (45, ×1.1)</td><td>0.6</td><td>2.6</td><td>2.7</td><td>2.9</td><td>7%</td></tr>
-  <tr><td>Hammer (50, ×2)</td><td>0.45</td><td>2.2</td><td>3.4</td><td>5.9</td><td>4%</td></tr>
-  <tr><td>Flail (45, ×1)</td><td>0.6</td><td>2.6</td><td>2.6</td><td>2.6</td><td>3%</td></tr>
-  <tr><td>One-handed sword (42, ×0.75)</td><td>0.5</td><td>2.0</td><td>2.0</td><td>1.9</td><td>16%</td></tr>
-  <tr><td>Polearm (65, ×1.1)</td><td>0.5</td><td>3.1</td><td>3.5</td><td>4.2</td><td>3%</td></tr>
-  <tr><td>Spear (38, ×1)</td><td>0.4</td><td>1.5</td><td>1.7</td><td>2.2</td><td>10%</td></tr>
+  <tr><td>Axe (50, ×1.3)</td><td>1.0</td><td>5.1</td><td>4.8</td><td>4.1</td><td>14%</td></tr>
+  <tr><td>Cleaver (55, ×1)</td><td>0.8</td><td>4.5</td><td>4.1</td><td>3.4</td><td>6%</td></tr>
+  <tr><td>Two-handed sword (70, ×0.85)</td><td>0.6</td><td>4.3</td><td>4.1</td><td>3.7</td><td>4%</td></tr>
+  <tr><td>Mace (45, ×1.1)</td><td>0.6</td><td>2.8</td><td>2.9</td><td>3.1</td><td>7%</td></tr>
+  <tr><td>Hammer (50, ×2)</td><td>0.45</td><td>2.3</td><td>3.6</td><td>6.2</td><td>4%</td></tr>
+  <tr><td>Flail (45, ×1)</td><td>0.6</td><td>2.8</td><td>2.8</td><td>2.8</td><td>3%</td></tr>
+  <tr><td>One-handed sword (42, ×0.75)</td><td>0.5</td><td>2.1</td><td>2.1</td><td>2.0</td><td>16%</td></tr>
+  <tr><td>Polearm (65, ×1.1)</td><td>0.5</td><td>3.3</td><td>3.7</td><td>4.5</td><td>3%</td></tr>
+  <tr><td>Spear (38, ×1)</td><td>0.4</td><td>1.6</td><td>1.8</td><td>2.4</td><td>10%</td></tr>
   <tr><td>Dagger (25, ×0.6)</td><td>0.25</td><td>0.6</td><td>0.7</td><td>0.9</td><td>3%</td></tr>
-  <tr><td>Arrow (49, ×0.6)</td><td>0.2</td><td>0.9</td><td>0.9</td><td>0.9</td><td>12%</td></tr>
-  <tr><td>Bolt, bullet (55, ×0.9)</td><td>0.35</td><td>1.8</td><td>1.7</td><td>1.5</td><td>6%</td></tr>
-  <tr><td>Throwing axe (30, ×1.1)</td><td>0.8</td><td>2.3</td><td>1.9</td><td>1.0</td><td>3%</td></tr>
-  <tr><td>Beasts, blunt blows (60, ×1)</td><td>0.6</td><td>3.5</td><td>3.5</td><td>3.5</td><td>4%</td></tr>
-  <tr><td>Claws, fangs (35, ×0.75)</td><td>0.5</td><td>1.7</td><td>1.6</td><td>1.5</td><td>5%</td></tr>
-  <tr><td><b>Mix average</b></td><td></td><td><b>2.5</b></td><td><b>2.5</b></td><td><b>2.5</b></td><td></td></tr>
+  <tr><td>Arrow (49, ×0.6)</td><td>0.2</td><td>1.0</td><td>1.0</td><td>0.9</td><td>12%</td></tr>
+  <tr><td>Bolt, bullet (55, ×0.9)</td><td>0.35</td><td>2.0</td><td>1.8</td><td>1.5</td><td>6%</td></tr>
+  <tr><td>Throwing axe (30, ×1.1)</td><td>0.8</td><td>2.4</td><td>2.0</td><td>1.0</td><td>3%</td></tr>
+  <tr><td>Beasts, blunt blows (60, ×1)</td><td>0.6</td><td>3.7</td><td>3.7</td><td>3.8</td><td>4%</td></tr>
+  <tr><td>Claws, fangs (35, ×0.75)</td><td>0.5</td><td>1.8</td><td>1.7</td><td>1.6</td><td>5%</td></tr>
+  <tr><td><b>Mix average</b></td><td></td><td><b>2.7</b></td><td><b>2.7</b></td><td><b>2.7</b></td><td></td></tr>
  </table></div>
  <p class="si" style="margin-top:14px">How many normal blows a shield takes (average weapon damage, no damage perks; in brackets, how many it took in the original game with any weapon):</p>
  <div class="tablewrap"><table class="blows">
   <tr><th>Shield (before)</th><th>Greataxe</th><th>Fighting Axe</th><th>Military Cleaver</th><th>Two-Handed Hammer</th><th>Winged Mace</th><th>Arming Sword</th><th>Greatsword</th><th>Fighting Spear</th><th>War Bow</th><th>Heavy Crossbow</th></tr>
-  <tr><td>Heavy Orc (72)</td><td>34</td><td>78</td><td>102</td><td>31</td><td>93</td><td>135</td><td>50</td><td>122</td><td>255</td><td>204</td></tr>
-  <tr><td>Metal Round (60)</td><td>28</td><td>65</td><td>85</td><td>26</td><td>77</td><td>113</td><td>41</td><td>102</td><td>213</td><td>170</td></tr>
-  <tr><td>Radamant 01, 03, 06 (70)</td><td>33</td><td>76</td><td>99</td><td>30</td><td>90</td><td>131</td><td>48</td><td>119</td><td>248</td><td>198</td></tr>
-  <tr><td>Kite (48)</td><td>21</td><td>45</td><td>52</td><td>35</td><td>67</td><td>89</td><td>34</td><td>106</td><td>160</td><td>101</td></tr>
-  <tr><td>Heater (32)</td><td>14</td><td>30</td><td>35</td><td>24</td><td>44</td><td>59</td><td>22</td><td>71</td><td>107</td><td>67</td></tr>
-  <tr><td>Wooden (24)</td><td>10</td><td>21</td><td>23</td><td>28</td><td>35</td><td>44</td><td>17</td><td>63</td><td>78</td><td>45</td></tr>
-  <tr><td>Ancient Tower (24)</td><td>11</td><td>22</td><td>26</td><td>18</td><td>33</td><td>44</td><td>17</td><td>53</td><td>80</td><td>50</td></tr>
-  <tr><td>Buckler (16)</td><td>8</td><td>17</td><td>23</td><td>7</td><td>21</td><td>30</td><td>11</td><td>27</td><td>57</td><td>45</td></tr>
+  <tr><td>Heavy Orc (72)</td><td>9</td><td>20</td><td>26</td><td>8</td><td>23</td><td>34</td><td>12</td><td>31</td><td>64</td><td>51</td></tr>
+  <tr><td>Metal Round (60)</td><td>7</td><td>16</td><td>21</td><td>6</td><td>19</td><td>28</td><td>10</td><td>26</td><td>53</td><td>43</td></tr>
+  <tr><td>Radamant 01, 03, 06 (70)</td><td>8</td><td>19</td><td>25</td><td>7</td><td>23</td><td>33</td><td>12</td><td>30</td><td>62</td><td>50</td></tr>
+  <tr><td>Kite (48)</td><td>5</td><td>11</td><td>13</td><td>9</td><td>17</td><td>22</td><td>8</td><td>27</td><td>40</td><td>25</td></tr>
+  <tr><td>Heater (32)</td><td>4</td><td>7</td><td>9</td><td>6</td><td>11</td><td>15</td><td>6</td><td>18</td><td>27</td><td>17</td></tr>
+  <tr><td>Wooden (24)</td><td>3</td><td>5</td><td>6</td><td>7</td><td>9</td><td>11</td><td>4</td><td>16</td><td>20</td><td>11</td></tr>
+  <tr><td>Ancient Tower (24)</td><td>3</td><td>6</td><td>7</td><td>4</td><td>8</td><td>11</td><td>4</td><td>13</td><td>20</td><td>13</td></tr>
+  <tr><td>Buckler (16)</td><td>2</td><td>4</td><td>6</td><td>2</td><td>5</td><td>8</td><td>3</td><td>7</td><td>14</td><td>11</td></tr>
  </table></div>
  <p class="pt" style="margin-top:8px">Metal shields stand up to cutting blows but dent under hammers; wooden ones are split by axes, while arrows and spears hardly harm them. A strong fighter wears a shield down faster in proportion to his damage. The numbers are averages: because of random rounding and damage spread, a shield may break a few blows earlier or later.</p>
 </div>
 
 <div class="sec"><div class="st">Shield-breaking skills</div>
- <p class="si">Direct damage to shields is ×3.75, exactly as much as the durability grew: Split Shield and other skills that hit shields with weapon damage, thrown spears, Shatter in Hardened, and the multipliers of Dismantle (×2), Rattle and Hybridization. So a shield splits in the same number of blows as in the original game, and Axe Mastery (+50% shield damage in vanilla and Reforged) works as before. As in the original game, Shield Expert halves the damage of these skills; it does not reduce normal wear.</p>
+ <p class="si">A shield-breaking skill (Split Shield and other skills that strike a shield with a weapon) is a normal blow of that weapon that always lands on the shield and hits <b>4 times</b> as hard. Its damage depends on the same things as normal wear: the blow's strength, the weapon type and the shield's material. The weapon's "shield damage" value is no longer needed; only weapons that had the skill have it.</p>
  <div class="grid2 two">
   <div class="tablewrap"><table style="min-width:0">
-   <tr><th>Weapon</th><th>Shield damage: before</th><th>Now</th></tr>
-   <tr><td>Man Splitter</td><td>42</td><td>158</td></tr>
-   <tr><td>Greataxe, Heavy Rusty Axe</td><td>36</td><td>135</td></tr>
-   <tr><td>Executioner's Sword (Hardened)</td><td>32</td><td>120</td></tr>
-   <tr><td>Battle Axe, draugr axes (Hardened)</td><td>16–32</td><td>60–120</td></tr>
-   <tr><td>Woodcutter's Axe</td><td>30</td><td>113</td></tr>
-   <tr><td>Throwing Spear</td><td>26</td><td>98</td></tr>
-   <tr><td>Two-Handed Hammer, Flanged Mace, Skull Hammer</td><td>26</td><td>98</td></tr>
-   <tr><td>Bardiche, Longaxe, Pollaxe, Rusty Warblade</td><td>24</td><td>90</td></tr>
-   <tr><td>Two-Handed Mace, Spiked Mace, Mallet, Head Splitter</td><td>20</td><td>75</td></tr>
-   <tr><td>Fighting Axe, Crypt Cleaver, Two-Handed Scimitar</td><td>16</td><td>60</td></tr>
-   <tr><td>Axehammer</td><td>14</td><td>53</td></tr>
-   <tr><td>Handaxe, Crude Axe</td><td>12</td><td>45</td></tr>
-   <tr><td>Hatchet</td><td>8</td><td>30</td></tr>
-  </table></div>
+   <tr><th>Weapon</th><th>Orig.</th><th>Metal</th><th>Reinforced</th><th>Wood</th></tr>
+   <tr><td>Man Splitter</td><td>42</td><td>36–48</td><td>37–49</td><td>37–49</td></tr>
+   <tr><td>Greataxe</td><td>36</td><td>30–38</td><td>32–40</td><td>33–41</td></tr>
+   <tr><td>Bardiche</td><td>24</td><td>24–31</td><td>29–36</td><td>31–39</td></tr>
+   <tr><td>Woodcutter's Axe</td><td>30</td><td>11–22</td><td>13–26</td><td>14–29</td></tr>
+   <tr><td>Fighting Axe</td><td>16</td><td>11–18</td><td>13–21</td><td>14–22</td></tr>
+   <tr><td>Hatchet</td><td>8</td><td>7–11</td><td>9–15</td><td>10–16</td></tr>
+   <tr><td>Two-Handed Hammer</td><td>26</td><td>30–45</td><td>17–26</td><td>11–17</td></tr>
+   <tr><td>Two-Handed Flanged Mace</td><td>26</td><td>23–30</td><td>20–25</td><td>18–23</td></tr>
+   <tr><td>Executioner's Sword</td><td>16</td><td>21–25</td><td>23–26</td><td>23–27</td></tr>
+   <tr><td>Crypt Cleaver</td><td>16</td><td>18–24</td><td>19–25</td><td>20–26</td></tr>
+   <tr><td>Throwing Spear</td><td>26</td><td>26</td><td>26</td><td>26</td></tr>
+  </table>
+  <p class="pt" style="margin-top:6px">Skill damage to the shield per blow: from the worst roll to the best, a fresh fighter with no damage perks.</p></div>
   <div class="tablewrap"><table style="min-width:0">
    <tr><th>To split an intact shield</th><th>Orig., no perk</th><th>Orig., with perk</th><th>Mod, no perk</th><th>Mod, with perk</th></tr>
-   <tr><td>Fighting Axe vs Buckler</td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
-   <tr><td>Fighting Axe vs Heater</td><td>2</td><td>4</td><td>2</td><td>4</td></tr>
-   <tr><td>Fighting Axe + Axe Mastery vs Sipar</td><td>3</td><td>5</td><td>3</td><td>5</td></tr>
-   <tr><td>Woodcutter's Axe vs Heater</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
-   <tr><td>Greataxe vs Kite</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
-   <tr><td>Man Splitter vs Metal Round</td><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+   <tr><td>Man Splitter vs Heavy Orc</td><td>2</td><td>4</td><td>2</td><td>3–4</td></tr>
+   <tr><td>Man Splitter + Dismantle vs Heavy Orc</td><td>1</td><td>2</td><td>1</td><td>2</td></tr>
+   <tr><td>Greataxe vs Metal Round</td><td>2</td><td>4</td><td>2</td><td>4</td></tr>
+   <tr><td>Greataxe vs Kite</td><td>2</td><td>3</td><td>2</td><td>3–4</td></tr>
+   <tr><td>Woodcutter's Axe vs Heater</td><td>2</td><td>3</td><td>2–3</td><td>3–5</td></tr>
+   <tr><td>Fighting Axe vs Heater</td><td>2</td><td>4</td><td>2–3</td><td>4–5</td></tr>
+   <tr><td>Two-Handed Hammer vs Metal Round</td><td>3</td><td>5</td><td>2</td><td>3–4</td></tr>
+   <tr><td>Two-Handed Hammer vs Wooden</td><td>1</td><td>2</td><td>2–3</td><td>3–5</td></tr>
+   <tr><td>Hatchet vs Wooden</td><td>3</td><td>6</td><td>2–3</td><td>3–5</td></tr>
    <tr><td>Throwing Spear vs Heavy Orc</td><td>3</td><td>6</td><td>3</td><td>6</td></tr>
-   <tr><td>Hatchet vs Wooden</td><td>3</td><td>6</td><td>3</td><td>6</td></tr>
   </table>
-  <p class="pt" style="margin-top:8px">Damage is rounded up, so in rare edge cases a shield splits one blow sooner than in the original game, never later.</p></div>
+  <p class="pt" style="margin-top:8px">Mod columns: from the best roll to the worst. The perk is the defender's Shield Expert.</p></div>
  </div>
+ <ul class="dots" style="margin-top:10px">
+  <li><b>Reference point:</b> a fresh fighter on his weakest roll breaks shields as in the original game. The Man Splitter splits a Heavy Orc Shield in 2 blows, with Dismantle (×2) in 1. A strong roll breaks faster; injuries and debuffs that cut damage, slower.</li>
+  <li><b>Material matters:</b> hammers dent metal better and do worse against wood, swords glance off metal, axes are good against everything.</li>
+  <li><b>Shield damage multipliers</b> apply on top: Dismantle, Axe Mastery, Rattle, Hybridization.</li>
+  <li><b>Shield Expert</b> halves the damage of shield-breaking skills.</li>
+  <li><b>Exceptions</b> with fixed damage: the thrown spear (26: it sticks in the shield and drags it down, the material does not matter). The Bog Unhold's shield strike from Hardened deals 30 (50 in Hardened). Other beasts break no shields with skills; they wear shields down with normal blows.</li>
+ </ul>
 </div>
 
 <div class="sec"><div class="st">Rebuke with a shield</div>
@@ -387,7 +395,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
  <p class="si">One rule both with Hardened and with Reforged alone. Monsters the game itself makes shield specialists count as trained.</p>
  <div class="tablewrap"><table>
   <tr><th>What the perk gave</th><th>Hardened</th><th>Reforged without Hardened</th><th>With the mod</th></tr>
-  <tr><td>Half damage to the shield</td><td>yes</td><td>yes</td><td>only from shield-breaking skills; not normal wear</td></tr>
+  <tr><td>Half damage to the shield</td><td>yes</td><td>yes</td><td>yes, from shield-breaking skills and from normal blows</td></tr>
   <tr><td>+25% shield defense</td><td>no</td><td>yes</td><td>no</td></tr>
   <tr><td>Misses build no fatigue</td><td>no</td><td>yes</td><td>no</td></tr>
   <tr><td>Cover Ally</td><td>yes</td><td>yes</td><td>yes</td></tr>
@@ -404,7 +412,7 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
    <li>"Not trained with the shield", "Cannot block", "Extra block +5%".</li></ul></div>
   <div class="card"><h3>Combat log</h3><ul class="dots">
    <li>Both rolls: "hits (Chance: 40, Rolled: 31)", "blocks the blow with the shield (Chance: 50, Rolled: 22)".</li>
-   <li>Real wear: "has hit X's shield for 3 damage (117/120)" or "has hit X's shield without a mark".</li></ul></div>
+   <li>Real wear: "has hit X's shield for 3 damage (29/32)" or "has hit X's shield without a mark".</li></ul></div>
   <div class="card"><h3>Shield tooltip</h3><ul class="dots">
    <li>In place of "Defense +X", with the same icons: "Melee block N%" and "Ranged block N%".</li>
    <li>All figures are this fighter's actual block, counting the perk. The raised block is shown only for shields that can be raised (in Hardened, Heater Shields, goblin shields, the Schrat Shield and the Buckler have no such line).</li>
@@ -437,7 +445,6 @@ table.blows{font-size:13px}table.blows th{font-size:9.5px;padding:6px 4px}table.
 
 <div class="sec"><div class="st">Limitations</div>
  <ul class="dots">
-  <li>Repair goes by durability points, so with Hardened a shield costs more to repair.</li>
   <li>In the "Rebuke from the shield" version a small shield sometimes hits 100%, and Rebuke triggers slightly less often.</li>
   <li>One more line in the combat log for each attack on a shield bearer; can be turned off in the settings.</li>
  </ul>
