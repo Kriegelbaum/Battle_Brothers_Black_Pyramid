@@ -605,7 +605,7 @@
         <span class="perk-name">Unstoppable</span>
         <span class="perk-source src-rew">Reworked</span>
       </div>
-      <p class="perk-desc">Fixed so the perk's stacks are no longer wasted by <span class="num">crossbow / handgonne reloads</span>, <span class="num">Take Aim</span> or <span class="num">pole-flail wind-ups</span> — they are part of the weapon's attack routine.</p>
+      <p class="perk-desc">Fixed so the perk's stacks are no longer wasted by <span class="num">crossbow / handgonne reloads</span>, <span class="num">Take Aim</span> or <span class="num">pole-flail wind-ups</span> — they are part of the weapon's attack routine. Spinning a flail with <span class="num">Whirling Death</span> no longer costs a stack either, on any flail, one-handed ones included.</p>
       <p class="perk-desc">These don't strip a stack either: repositioning (Footwork, Sprint, Rotation, Dynamic Duo shuffle, Line Breaker, Passing Step), freeing yourself or an ally from a net, Indomitable, Adrenaline, Net Pull, and support skills used on allies (Command, Rally the Troops, Cover Ally). Waiting and other non-attack skills still cost a stack.</p>
       <div class="why">
         <span class="why-label">Why</span>
@@ -1008,14 +1008,101 @@
     </div>
   </div>
 
+  <!-- Parry -->
+  <div class="perk-card no-icon">
+    <div class="perk-body">
+      <div class="perk-top">
+        <span class="perk-name">Parry</span>
+        <span class="perk-source src-rew">Reworked</span>
+      </div>
+      <p class="perk-desc">Parry now works in plain sight. While adjacent to an enemy wielding a melee weapon you gain <strong>70% of your base Ranged Defense</strong> as Melee Defense (base only &mdash; no item, perk or effect modifiers, and not the perk's own penalty) and have 70% less Ranged Defense. The bonus is part of your stats and shows on the character sheet; Hardened added 100% of the base Ranged Defense at any time, but only at the moment of an attack, so nothing was visible. Works against every weapon attack, also from 2 tiles away (spears, polearms); with no such enemy adjacent &mdash; no bonus, even against a spear from 2 tiles. Bites and claws still can't be parried. Tooltip and perk description updated.</p>
+      <div class="files">
+        <div class="file"><span class="file-path">scripts/skills/perks/perk_hd_parry.nut</span><span class="file-tag t-replaced">replaced</span></div>
+        <div class="file"><span class="file-path">mod_hardened/hooks/config/strings/strings.nut</span><span class="file-tag t-replaced">replaced</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Poison drains Stamina -->
+  <div class="perk-card no-icon">
+    <div class="perk-body">
+      <div class="perk-top">
+        <span class="perk-name">Poison Drains Stamina</span>
+        <span class="perk-source src-sys">System change</span>
+      </div>
+      <p class="perk-desc">Every stack of <strong>goblin or spider poison</strong>, when it lands, also takes a random <span class="num">35&ndash;45%</span> of the target's <em>current</em> (remaining) Stamina as Fatigue. Stacks drain one after another, so each next one takes a share of what is left. Targets immune to poison lose nothing.</p>
+      <div class="why">
+        <span class="why-label">Why</span>
+        <p>Poison should feel like poison: a poisoned fighter tires fast and can no longer swing at full strength, even before the damage over time adds up.</p>
+      </div>
+      <div class="files">
+        <div class="file"><span class="file-path">mod_hardened/hooks_last/hd_balance_poison_fatigue.nut</span><span class="file-tag t-overwritten">added</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ijirok -->
+  <div class="perk-card no-icon">
+    <div class="perk-body">
+      <div class="perk-top">
+        <span class="perk-name">Ijirok</span>
+        <span class="perk-source src-ref">Restored · Reforged</span>
+      </div>
+      <p class="perk-desc"><strong>The Reforged Ijirok is back.</strong> Hardened's rework is removed: vanilla stats (<span class="num">2200</span> Hitpoints, <span class="num">140/140</span> Armor, <span class="num">95</span> Melee Skill, <span class="num">95</span> Initiative, <span class="num">100&ndash;130</span> damage, <span class="num">1500</span> XP) and the Reforged perks and skills &mdash; Crippling Strikes, Steel Brow, Stalwart, Hold Out, permanent Return Favor, Gore with its zone-of-control strike, Spirit Walk. No Antler Sweep, no Hollenhunds at the start of combat or after a teleport, no Chilled immunity.</p>
+      <p class="perk-desc"><strong>Toned down for Hardened.</strong> Under Hardened the Reforged Ijirok is far too strong, so on top of it:</p>
+      <ul class="fixes">
+        <li>Melee Defense <span class="num">10</span> (Reforged: 20), Ranged Defense <span class="num">0</span> (Reforged: 15) &mdash; a beast this size is hard to miss.</li>
+        <li>Reach <span class="num">8</span> (Reforged: 11).</li>
+        <li>Heals <span class="num">4%</span> of its maximum Hitpoints per turn (Reforged / vanilla: 6%).</li>
+        <li>No Dent Armor (it dented armor with any hit, not only blunt ones).</li>
+        <li>Gore needs a clear line: it can no longer leap over characters, its own or yours, so it can only crash into the front row of a formation instead of landing in the middle of it.</li>
+      </ul>
+      <p class="perk-desc" style="margin-top:10px">The Barbarian Madman, who shares the Ijirok's regeneration, keeps the Hardened version. The Reforged Ijirok exactly as it is stays available: one switch in the patch turns all of the above off.</p>
+      <div class="why">
+        <span class="why-label">Why</span>
+        <p>Hardened's Ijirok was a different monster altogether, and the Reforged one, with Hardened's other systems around it, became close to unbeatable: a long-reach giant that heals 132 Hitpoints a turn, punishes every step away and every miss, and leaps into the heart of the company. Now it is still the hardest beast in the world &mdash; but one you can actually bring down.</p>
+      </div>
+      <div class="files">
+        <div class="file"><span class="file-path">mod_hardened/hooks/entity/tactical/npcs/beasts/trickster_god.nut</span><span class="file-tag t-replaced">replaced</span></div>
+        <div class="file"><span class="file-path">mod_hardened/hooks/skills/racial/trickster_god_racial.nut</span><span class="file-tag t-replaced">replaced</span></div>
+        <div class="file"><span class="file-path">mod_hardened/hooks/skills/actives/gore_skill.nut</span><span class="file-tag t-replaced">replaced</span></div>
+        <div class="file"><span class="file-path">mod_hardened/hooks/skills/actives/teleport_skill.nut</span><span class="file-tag t-cut">emptied</span></div>
+        <div class="file"><span class="file-path">mod_hardened/hooks/ai/tactical/agents/trickster_god_agent.nut</span><span class="file-tag t-cut">emptied</span></div>
+        <div class="file"><span class="file-path">mod_hardened/hooks/config/factions/faction_beasts.nut</span><span class="file-tag t-replaced">replaced</span></div>
+        <div class="file"><span class="file-path">mod_hardened/reforged/reach.nut</span><span class="file-tag t-replaced">replaced</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bigger battle maps -->
+  <div class="perk-card no-icon">
+    <div class="perk-body">
+      <div class="perk-top">
+        <span class="perk-name">Bigger Battle Maps</span>
+        <span class="perk-source src-sys">System change</span>
+      </div>
+      <p class="perk-desc">Hardened turns most battle maps into a hexagon, but fits it into the vanilla square, so the corners are simply lost: about <span class="num">820</span> playable tiles instead of the vanilla <span class="num">1024</span>. The terrains that are 32&times;32 in vanilla are now generated at <span class="num">40&times;40</span> (41&times;41 after Hardened's own adjustment), so the hexagon has radius <span class="num">20</span>: about <span class="num">1260</span> tiles, half again as many as before.</p>
+      <p class="perk-desc">Both sides still deploy at the same distance from each other and in the middle of the map, exactly as in Hardened &mdash; there is just more room around them for flanking, repositioning and retreat. Camp fights are centred as before. The arena, the Artifact Reliquary, the Black Monolith and the Sunken Library keep their own square maps.</p>
+      <div class="why">
+        <span class="why-label">Why</span>
+        <p>Hexagon maps play better than squares, but Hardened made them too small: no room to manoeuvre, and every fight turned into a scrum in the middle.</p>
+      </div>
+      <div class="files">
+        <div class="file"><span class="file-path">mod_hardened/hooks/mapgen/tactical_template.nut</span><span class="file-tag t-replaced">replaced</span></div>
+        <div class="file"><span class="file-path">mod_hardened/hooks/entity/tactical/hd_balance_hex_maps.nut</span><span class="file-tag t-overwritten">added</span></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Fixes -->
   <div class="section-title" style="margin-top:28px">Fixes &amp; Compatibility</div>
   <div class="legend" style="margin-bottom:0">
     <ul class="fixes">
       <li><strong>Lindwurm tail</strong> no longer spawns with 1 Hitpoint and frozen: its setup crashed on a field current Reforged no longer has. <span class="fx-path">lindwurm_tail.nut</span></li>
-      <li><strong>Frenzied Hyena</strong> renders at normal size (Hardened scaled it to 1.1&times;). <span class="fx-path">hyena_high.nut</span></li>
+      <li><strong>Frenzied Hyena</strong> and <strong>Frenzied Direwolf</strong> render at normal size (Hardened scaled them to 1.1&times;). <span class="fx-path">hyena_high.nut · direwolf_high.nut</span></li>
       <li><strong>Saves:</strong> a world party whose body sprite had no brush corrupted the save ("ID mismatch while deserializing"). <span class="fx-path">party.nut</span></li>
       <li><strong>Crashes:</strong> Break Free removing itself mid-use (Davkul Rising mancatcher); shop update with no item list; the combat dialog reading unrelated Math.minf calls as the enemy count; Sanguine Curse on a dead caster or a killed target; a skill tooltip after a Retreat (zone of control on an off-map actor); hit chance on a missing target; parties spawning while the world is still loading. <span class="fx-path">break_free_skill.nut · settlement.nut · world_state.nut · rf_sanguine_curse_effect.nut · actor.nut · character.nut · faction.nut</span></li>
+      <li><strong>Battle start:</strong> no more "the index 'hasSprite' does not exist" error for a character whose game object is already gone; it is skipped and named once in the log. <span class="fx-path">hooks/entity/tactical/actor.nut</span></li>
       <li><strong>AI hangs:</strong> enemies no longer freeze in their turn on a dead target reference or a crashed behavior. <span class="fx-path">agent.nut · behavior.nut · ai_sleep.nut</span></li>
       <li><strong>Sunken Library:</strong> the player no longer "wins" when the last brother dies from a Flying Skull detonation. <span class="fx-path">hooks/entity/tactical/actor.nut</span></li>
       <li><strong>World-map performance:</strong> location names are only refreshed when they change, and a broken waypoint warns once instead of every frame. <span class="fx-path">world_state.nut</span></li>
@@ -1023,6 +1110,8 @@
       <li><strong>Dagger Mastery:</strong> a weapon in the offhand (dual-wield mods such as BP Augmenteds) no longer gets free 0-AP attacks. <span class="fx-path">perk_mastery_dagger.nut</span></li>
       <li><strong>Crossbows &amp; firearms:</strong> equipping one no longer creates a second, unattached copy of Reload and Take Aim. Hardened's guard against it never ran (it checked the wrong place and used an undefined variable) and could not work anyway, since Reforged's crossbow checks the loaded state only after the guard had reset it. Those stray copies were behind the "skill not attached to anything" tooltip errors. <span class="fx-path">weapon.nut</span></li>
       <li><strong>Ready to go (Steady Brace):</strong> at the start of battle it reloads only weapons that hold shots (crossbows, firearms) — a bow in hand no longer loses an arrow every fight. <span class="fx-path">perk_rf_steady_brace.nut</span></li>
+      <li><strong>Brace for Impact:</strong> no longer gains stacks from a path you only plan. Hovering a tile makes the game price the path step by step without moving, and the perk counted those virtual steps as real ones. Steps now count only during a real movement; allies were never counted. <span class="fx-path">perk_hd_brace_for_impact.nut</span></li>
+      <li><strong>Kingfisher:</strong> no more script error in the AI's turn when a netter with Net Pull has no tile to pull its target to. <span class="fx-path">perk_rf_kingfisher.nut</span></li>
       <li><strong>Update check:</strong> Hardened no longer reports a new version through MSU on game load. <span class="fx-path">scripts/!mods_preload/main_hardened.nut</span></li>
     </ul>
   </div>
